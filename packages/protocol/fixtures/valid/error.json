@@ -1,0 +1,17 @@
+{
+  "v": "1.0.0",
+  "id": "env-0012",
+  "session_id": "sess-20260913-a",
+  "seq": 11,
+  "ts": "2026-09-13T12:30:00.000Z",
+  "correlation_id": null,
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "error",
+  "payload": {
+    "code": "CORE_UNREACHABLE",
+    "message_de": "Core nicht erreichbar — autonome Aufgaben pausieren.",
+    "retryable": true
+  },
+  "ack_required": false
+}

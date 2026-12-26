@@ -1,0 +1,13 @@
+{
+ "connector": "Playwright",
+ "tool": "mcp__plugin_playwright_playwright__browser_tabs",
+ "reply": {
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "{\"ok\":true,\"credits_shown\":false}",
+  "permission_denials": [],
+  "num_turns": 3,
+  "stop_reason": "end_turn"
+ }
+}

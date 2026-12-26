@@ -1,0 +1,12 @@
+name: analyst
+title: Analyst
+role: Umsatz- und Video-Fenster aus echten Daten (Shop, eigene Einträge, YouTube Analytics).
+location: beide
+domains: [analytics, revenue]
+model: keins
+status: gebaut
+capabilities:
+  - Umsatz-Fenster
+  - Video-Fenster
+budget: "gratis — liest nur"
+aliases: [analyse, zahlen]

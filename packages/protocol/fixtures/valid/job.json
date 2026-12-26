@@ -1,0 +1,33 @@
+{
+  "v": "1.0.0",
+  "id": "env-0007",
+  "session_id": "sess-20260913-a",
+  "seq": 6,
+  "ts": "2026-09-13T10:00:00.900Z",
+  "correlation_id": "corr-9",
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "job",
+  "payload": {
+    "id": "job-3",
+    "agent": "operator",
+    "goal": "Öffne YouTube und Twitch",
+    "target": "desktop",
+    "status": "running",
+    "lease": {
+      "owner": "desktop-noah",
+      "expires": "2026-09-13T10:05:00.000Z"
+    },
+    "attempts": 1,
+    "budget": {
+      "max_steps": 20,
+      "max_seconds": 300
+    },
+    "created_by": "noah",
+    "correlation_id": "corr-9",
+    "idempotency_key": "idem-job-3",
+    "tainted": false,
+    "error": null
+  },
+  "ack_required": true
+}

@@ -1,0 +1,15 @@
+{
+  "v": "1.0.0",
+  "id": "env-x11",
+  "session_id": "sess-20260913-a",
+  "seq": 1,
+  "correlation_id": null,
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "ack",
+  "payload": {
+    "session_id": "sess-20260913-a",
+    "acked_seq": 0
+  },
+  "ack_required": false
+}

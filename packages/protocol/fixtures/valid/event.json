@@ -1,0 +1,38 @@
+{
+  "v": "1.0.0",
+  "id": "env-0006",
+  "session_id": "sess-20260913-a",
+  "seq": 5,
+  "ts": "2026-09-13T10:00:01.400Z",
+  "correlation_id": "corr-9",
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "event",
+  "payload": {
+    "id": "evt-100",
+    "chain": "desktop-noah",
+    "index": 0,
+    "ts": "2026-09-13T10:00:01.350Z",
+    "correlation_id": "corr-9",
+    "actor": "noah",
+    "kind": "tool.executed",
+    "domain": "apps",
+    "risk": "auto",
+    "data_class": "personal",
+    "provenance": [
+      {
+        "source": "noah",
+        "ts": "2026-09-13T10:00:00.100Z"
+      }
+    ],
+    "payload_redacted": {
+      "tool": "app.open",
+      "args": {
+        "name": "YouTube"
+      }
+    },
+    "prev_hash": null,
+    "hash": "195871f24b509622440f8e52de73cfed1410d6e2c5f64ff7457acb0561df1c87"
+  },
+  "ack_required": true
+}

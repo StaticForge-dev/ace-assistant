@@ -1,0 +1,14 @@
+name: business
+title: Business
+role: Website-Verkauf — Leads, Demo-Sites über Lovable, Angebote über Gamma, Unterlagen in Drive, kleines CRM.
+location: beide
+domains: [crm]
+model: abo_worker
+status: teilweise
+capabilities:
+  - Demo-Websites (Lovable)
+  - Angebote (Gamma)
+  - kleines CRM (Leads, Phasen, gewonnene Deals im Umsatz) — gebaut 2026-10-13
+budget: "Lovable 5 Nachrichten, Gamma 3 Decks pro Tag (connectors.yaml)"
+note: CRM gebaut (Fenster „Leads“); Demo-Websites (Lovable) und Angebote (Gamma) folgen — bezahlte Läufe erst mit dem VPS-Core.
+aliases: [geschäft, vertrieb]

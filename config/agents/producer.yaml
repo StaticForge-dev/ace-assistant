@@ -1,0 +1,15 @@
+name: producer
+title: Producer
+role: Clips (ClipCutter, Beat-Sync), tägliches Content-Paket, AI-Videos aus Brain-Trends (Higgsfield).
+location: desktop
+domains: [content, studio]
+model: abo_worker
+status: teilweise
+capabilities:
+  - Clips schneiden
+  - Beat-Sync
+  - Content-Paket
+  - AI-Video-Idee
+budget: "Higgsfield max. 100 Credits/Tag, nur mit Core-Reservierung (connectors.yaml)"
+note: Bezahlte Higgsfield-Videos erst mit VPS-Core + Preisen + Noahs OK.
+aliases: [produzent, content, clips]

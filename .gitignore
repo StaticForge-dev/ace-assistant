@@ -1,0 +1,57 @@
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+secrets/
+/.ssh/
+/.codex/
+/.local/
+/.cache/
+/.gateguard/
+
+# Runtime data, logs, databases, media
+data/
+logs/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+artifacts/
+media/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Electron
+node_modules/
+dist/
+out/
+release/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Large local models (wake word, piper, whisper)
+models/
+
+# Claude Code worktrees of parallel subagents
+.claude/worktrees/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+.playwright-mcp/
+.serena/
+
+/Vault/

@@ -1,0 +1,29 @@
+# Ace 2.0 — uv workspace root (virtual: no package of its own). See docs/PLAN.md §5.
+[tool.uv.workspace]
+members = ["apps/desktop", "apps/core", "packages/protocol/python", "packages/kernel/python"]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["painted: video tests of the ChatGPT-painted scene path (Noah 2026-11-12)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["packages/protocol/python/src/ace_protocol/models.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Script kit (video builder), not app code: long ffmpeg filter strings, short loop names.
+"tests/**" = ["E501"]  # long placeholder paths
+
+# For the pyright-lsp plugin in Claude Code (diagnostics after each edit): the workspace venv.
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.13"

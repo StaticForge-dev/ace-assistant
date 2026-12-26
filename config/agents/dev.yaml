@@ -1,0 +1,12 @@
+name: dev
+title: Dev
+role: Selbstumbau — Git-Branch, Claude-CLI, Tests, Codex-Review, Merge erst nach Noahs Freigabe.
+location: desktop
+domains: [dev]
+model: abo_worker
+status: teilweise
+capabilities:
+  - Branch, Tests, Codex-Review, Merge nach Freigabe
+budget: "5 Dev-Aufträge pro Tag, max. 25 Dateien / 1.500 Zeilen (dev_agent.py)"
+note: Gebaut 2026-10-13 — Klon außerhalb des Repos, nur Lese-/Schreibwerkzeuge, Tests + Codex, Übernehmen nur mit Freigabe. Live-Abnahme mit Noah offen.
+aliases: [entwickler]

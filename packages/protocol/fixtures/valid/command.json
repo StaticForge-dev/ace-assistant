@@ -1,0 +1,39 @@
+{
+  "v": "1.0.0",
+  "id": "env-0003",
+  "session_id": "sess-20260913-a",
+  "seq": 2,
+  "ts": "2026-09-13T10:00:01.000Z",
+  "correlation_id": "corr-9",
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "command",
+  "payload": {
+    "id": "cmd-7",
+    "tool": "app.open",
+    "args": {
+      "name": "YouTube",
+      "monitor": 2,
+      "urls": [
+        "https://youtube.com"
+      ],
+      "extra": null
+    },
+    "target": "desktop",
+    "job_id": "job-3",
+    "idempotency_key": "idem-cmd-7",
+    "approval_id": "apr-1",
+    "provenance": [
+      {
+        "source": "noah",
+        "ts": "2026-09-13T10:00:00.100Z"
+      },
+      {
+        "source": "web",
+        "ref": "https://www.tagesschau.de/",
+        "ts": "2026-09-13T09:59:00Z"
+      }
+    ]
+  },
+  "ack_required": true
+}

@@ -1,0 +1,7 @@
+# Daily shop content package (M6f, PLAN §14) — ex Scheduled Task `shop-marketing`.
+# PROTECTED: Ace can never write this file (policy kernel + protected-path guard).
+# Claude writes two short-video pieces (text only, no tools); Ace writes Shopify/marketing/ausgabe/<date>/.
+# Nothing is posted. The old task may keep running in parallel until M8 (its folder is never touched).
+version: 1
+enabled: true
+hour: 9 # Europe/Berlin (old task: 9:32)

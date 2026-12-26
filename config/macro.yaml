@@ -1,0 +1,15 @@
+version: 1
+enabled: true
+
+url: https://nfs.faireconomy.media/ff_calendar_thisweek.json
+min_interval_minutes: 60
+max_backoff_minutes: 360
+timeout_seconds: 10
+timezone: Europe/Berlin
+
+currencies: [USD, EUR, GBP, JPY, CNY, CHF, CAD, AUD]
+impacts: [High] # möglich: Low, Medium, High, Holiday, Non-Economic
+
+alert_minutes_before: 60
+no_new_positions_minutes: 15
+keep_days: 60

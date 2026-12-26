@@ -1,0 +1,12 @@
+name: reviewer
+title: Reviewer
+role: Codex-Gegenprüfung jedes geplanten Posts, tägliche Prüfung der Konnektoren.
+location: beide
+domains: [connectors]
+model: reviewer # codex exec (ChatGPT-Abo)
+status: teilweise
+capabilities:
+  - Posts gegenprüfen
+  - Konnektoren täglich testen
+budget: "Codex-Abo; Fehler oder Zeitüberschreitung → Freigabe statt Post"
+aliases: [prüfer]

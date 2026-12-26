@@ -1,0 +1,15 @@
+# Agent profile (PLAN §8). PROTECTED: Ace can never write config/agents/. Read by the HUD app "Agenten".
+name: operator
+title: Operator
+role: Steuert Windows — Programme, Fenster, Dateien, Klicken/Tippen per Bedienhilfe, TradingView, Fokus-Modus.
+location: desktop
+domains: [apps, window, input, files, shell, media, focus, pc, uia]
+model: voice_brain # Groq → Gemini → Claude-Abo; Bildschirm sehen nur über das Claude-Abo
+status: gebaut
+capabilities:
+  - Programme/Seiten öffnen
+  - Fenster steuern
+  - Klicken/Tippen per Bedienhilfe
+  - Fokus-Modus
+budget: "max. 8 Schritte und 180 s je Bildschirm-Auftrag, eine Freigabe pro Auftrag (pc.do)"
+aliases: [bediener]

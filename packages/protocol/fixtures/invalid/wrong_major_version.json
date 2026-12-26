@@ -1,0 +1,16 @@
+{
+  "v": "2.0.0",
+  "id": "env-x10",
+  "session_id": "sess-20260913-a",
+  "seq": 1,
+  "ts": "2026-09-13T10:00:00.000Z",
+  "correlation_id": null,
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "ack",
+  "payload": {
+    "session_id": "sess-20260913-a",
+    "acked_seq": 0
+  },
+  "ack_required": false
+}

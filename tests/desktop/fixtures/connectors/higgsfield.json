@@ -1,0 +1,13 @@
+{
+ "connector": "Higgsfield",
+ "tool": "mcp__claude_ai_Higgsfield__balance",
+ "reply": {
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "{\"ok\":true,\"credits_shown\":true}",
+  "permission_denials": [],
+  "num_turns": 3,
+  "stop_reason": "end_turn"
+ }
+}

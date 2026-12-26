@@ -1,0 +1,15 @@
+name: mail
+title: Mail
+role: Postfach beobachten, Mails einordnen, gebundene Antworten senden, alles andere zur Freigabe.
+location: core
+domains: [mail]
+model: abo_worker # nur Claude-Abo, kein Codex-Rückfall
+status: gebaut
+capabilities:
+  - Postfach beobachten
+  - Mails einordnen
+  - gebunden antworten
+  - Absender-Regeln
+budget: "max. 3 automatische Antworten je Absender und Tag (policy.yaml)"
+note: Läuft bis zum VPS auf dem PC; echtes Postfach fehlt noch.
+aliases: [post, e-mail, email]

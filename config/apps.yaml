@@ -1,0 +1,96 @@
+
+apps:
+  chrome: { path: 'C:\Program Files\Google\Chrome\Application\chrome.exe' }
+  obsidian: { path: '~\AppData\Local\Programs\Obsidian\Obsidian.exe', aliases: [brain, das brain, mein brain, gehirn, obsidian brain] }
+  powershell: { appsfolder: Windows PowerShell, aliases: [power shell] }
+  minecraft: { appsfolder: TLauncher, aliases: [mine craft, t launcher] }
+  g hub: { appsfolder: Logitech G HUB, aliases: [ghub, logitech, logitech hub] }
+  edge: { appsfolder: Microsoft Edge }  # no "microsoft edge" alias: „Öffne Microsoft“ must stay ambiguous
+  explorer: { path: explorer.exe, aliases: [datei explorer, dateien] }
+  rechner: { path: calc.exe, aliases: [taschenrechner, calculator] }
+  editor: { path: notepad.exe, aliases: [notepad] }
+  task-manager: { path: taskmgr.exe, aliases: [taskmanager] }
+  discord: { path: discord.exe }
+  spotify: { path: spotify.exe }
+  # Store app with its own process — started via its AppsFolder ID (looked up by display name).
+  tradingview: { appsfolder: TradingView, aliases: [trading view] }
+  einstellungen: { path: 'ms-settings:', aliases: [windows einstellungen, settings, systemsteuerung] }
+  bluetooth: { path: 'ms-settings:bluetooth', aliases: [bluetooth einstellungen] }
+  wlan: { path: 'ms-settings:network-wifi', aliases: [wlan einstellungen, wifi, internet einstellungen, netzwerk] }
+  sound einstellungen: { path: 'ms-settings:sound', aliases: [sound, audio einstellungen, ton einstellungen] }
+  anzeige: { path: 'ms-settings:display', aliases: [anzeige einstellungen, bildschirm einstellungen, display] }
+  windows update: { path: 'ms-settings:windowsupdate', aliases: [updates, update einstellungen] }
+  apps einstellungen: { path: 'ms-settings:appsfeatures', aliases: [installierte apps, programme deinstallieren] }
+  maus einstellungen: { path: 'ms-settings:mousetouchpad', aliases: [maus] }
+  papierkorb: { path: 'shell:RecycleBinFolder', aliases: [mülleimer, muelleimer] }
+  clipcutter:
+    name: ClipCutter
+    url: http://127.0.0.1:8000
+    start: '~\clipping\run.bat'
+    aliases: [clip cutter, clipcutter app, clip-cutter, klipcutter, klip cutter, clipkatter, clip katter]
+
+folders:
+  clipcutter ordner:
+    path: '~\clipping'
+    aliases: [clipping, clipping ordner, ordner clipcutter, clip cutter ordner, clipcutter im explorer]
+  ace ordner:
+    path: 'C:\Ace2.0-public'
+    aliases: [ace 2.0, ace2.0, ace 2.0 ordner, ace 2 0, ace 2 0 ordner, ace 12 0, ace 12 0 ordner, ordner ace, ace projekt, projektordner]
+  brain ordner:
+    path: 'C:\Ace2.0-public\Vault'
+    aliases: [vault, vault ordner, noah vault, gehirn ordner, obsidian ordner, brain im explorer]
+  beat sync ordner:
+    path: '~\OneDrive\Desktop\Claude\editor'
+    aliases: [beat sync, beatsync, beat-sync ordner]
+  shop ordner:
+    path: '~\OneDrive\Desktop\Claude\Shopify'
+    aliases: [shopify ordner, auftraege ordner]
+  downloads: { path: '~\Downloads', aliases: [download ordner, downloads ordner, download] }
+  desktop ordner: { path: '~\OneDrive\Desktop', aliases: [schreibtisch ordner] }  # not "desktop": „zeig mir den Desktop“ = minimise all
+  dokumente: { path: '~\OneDrive\Dokumente', aliases: [dokumente ordner, documents] }
+  bilder: { path: '~\OneDrive\Bilder', aliases: [bilder ordner, fotos ordner] }
+  videos: { path: '~\Videos', aliases: [videos ordner, video ordner] }
+  musik ordner: { path: '~\Music', aliases: [music ordner, musikordner] }  # not "musik": that may mean Spotify
+
+sites:
+  youtube: https://www.youtube.com
+  twitch: https://www.twitch.tv
+  gmail: https://mail.google.com
+  github: https://github.com
+  tradingview-web: https://www.tradingview.com/chart/
+  chatgpt: https://chat.openai.com
+  claude: https://claude.ai
+  reddit: https://www.reddit.com
+  instagram: https://www.instagram.com
+  tiktok: https://www.tiktok.com
+  whatsapp: https://web.whatsapp.com
+  telegram: https://web.telegram.org
+  netflix: https://www.netflix.com
+  amazon: https://www.amazon.de
+  google: https://www.google.com
+  google maps: https://www.google.com/maps
+  shopify: https://admin.shopify.com
+  word: https://www.office.com/launch/word
+  excel: https://www.office.com/launch/excel
+  powerpoint: https://www.office.com/launch/powerpoint
+  capcut: https://www.capcut.com/editor
+  canva: https://www.canva.com
+  higgsfield: https://higgsfield.ai
+  lovable: https://lovable.dev
+  gamma: https://gamma.app
+  google drive: https://drive.google.com
+  x com: https://x.com
+  twitter: https://x.com
+
+desktop:
+  allowed_apps: [tradingview, clipcutter, obsidian, explorer, notepad, rechner, calculator, chrome]
+  # Second hurdle: a window title containing one of these always needs approval.
+  sensitive_titles:
+    [bank, sparkasse, volksbank, paypal, broker, trade republic, scalable, etoro, binance, coinbase, wallet,
+     elster, steuer, passwor, password, anmeld, login, kreditkarte]
+  settle_ms: 250
+
+focus:
+  # "Ace, Fokus 30 Minuten" blocks these for the duration (PLAN §10).
+  blocklist_apps: [discord, steam, epicgameslauncher]
+  blocklist_sites: [youtube.com, twitch.tv, reddit.com, tiktok.com, instagram.com, x.com]

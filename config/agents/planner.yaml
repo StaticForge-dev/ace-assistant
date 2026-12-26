@@ -1,0 +1,13 @@
+name: planner
+title: Planner
+role: Kalender, Erinnerungen, Timer, Briefings 10:00 und 18:30.
+location: core
+domains: [calendar, time, notes]
+model: keins
+status: gebaut
+capabilities:
+  - Termine
+  - Erinnerungen und Timer
+  - Briefings 10:00/18:30
+budget: "gratis"
+aliases: [planer, kalender, erinnerungen]

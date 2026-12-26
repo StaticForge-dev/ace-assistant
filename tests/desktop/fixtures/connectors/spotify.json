@@ -1,0 +1,13 @@
+{
+ "connector": "Spotify",
+ "tool": "mcp__claude_ai_Spotify__get_currently_playing",
+ "reply": {
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "{\"ok\":true,\"credits_shown\":false}",
+  "permission_denials": [],
+  "num_turns": 3,
+  "stop_reason": "end_turn"
+ }
+}

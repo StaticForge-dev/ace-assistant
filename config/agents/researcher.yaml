@@ -1,0 +1,15 @@
+name: researcher
+title: Researcher
+role: Nachrichten, Briefings, Quellen im HUD-Browser zeigen und markieren, Lese-Aufträge an Konnektoren.
+location: beide
+domains: [research, connector]
+model: public_worker # öffentliche Inhalte: Gratis-Modelle; Konnektoren nur über das Claude-Abo
+status: teilweise
+capabilities:
+  - Nachrichten Top 3
+  - Briefings
+  - Quelle im HUD-Browser markieren
+  - Konnektoren lesen
+budget: "gratis — RSS mit Backoff; Konnektor-Lesen ohne Credits"
+note: Freie Web-Recherche als eigener Auftrag kommt mit dem VPS (Telegram bei PC aus).
+aliases: [recherche, rechercheur, nachrichten]

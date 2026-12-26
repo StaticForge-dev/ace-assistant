@@ -1,0 +1,24 @@
+{
+  "v": "1.0.0",
+  "id": "env-0004",
+  "session_id": "sess-20260913-a",
+  "seq": 3,
+  "ts": "2026-09-13T10:00:01.200Z",
+  "correlation_id": "corr-9",
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "command_result",
+  "payload": {
+    "command_id": "cmd-7",
+    "status": "error",
+    "error": {
+      "code": "POLICY_BLOCKED",
+      "message_de": "Gesperrt: Passwörter gibt Ace nie ein.",
+      "retryable": false,
+      "details": {
+        "rule": "blocked.credentials"
+      }
+    }
+  },
+  "ack_required": true
+}

@@ -1,0 +1,23 @@
+# Event-Study-Methodik v1 (PLAN §14 Makro-Radar). Versioniert: jede berechnete Kennzahl trägt "version".
+# Eine Änderung hier = neue Datei v2.yaml, nie diese umschreiben (alte Auswertungen bleiben nachvollziehbar).
+version: v1
+
+# Konsens = Forex-Factory-Prognose, gespeichert bei T-60 (macro_snapshots, kind t_minus).
+# Ist = Erstwert aus dem offiziellen Adapter (Revisionen werden gespeichert, nicht verwendet).
+# Überraschung z = (Ist − Konsens) / Standardabweichung (Stichprobe) der BISHERIGEN Überraschungen dieses Typs.
+min_prior_surprises: 3 # darunter ist die Streuung nicht messbar → Fall zählt als "ohne z"
+bucket_z: 0.5 # unter: z < −0,5 · wie erwartet: |z| ≤ 0,5 · über: z > 0,5
+
+# Referenzkurs = letzter 1-min-Schlusskurs VOR der Release-Zeit; Rendite nach +5/+30/+60 min (1-min-Kerzen).
+horizons_minutes: [5, 30, 60]
+
+# Ausgeschlossen: ein anderer High-Impact-Termin ±30 min, fehlende Daten (beides wird gezählt und angezeigt).
+exclude_window_minutes: 30
+
+# Validierung: ältere 70 % lernen (Median je Bucket), neuere 30 % testen (Vorzeichen = Treffer).
+train_share: 0.7
+# Richtungssprache ("wahrscheinlich runter") nur, wenn ALLES erfüllt ist — sonst "unklar".
+min_n: 12
+min_test_n: 5
+min_test_hit_rate: 0.6
+min_bucket_n: 3 # zusätzlich: der Bucket selbst braucht so viele Lern-Fälle (nur strenger als PLAN)

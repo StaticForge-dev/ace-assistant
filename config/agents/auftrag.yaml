@@ -1,0 +1,14 @@
+name: auftrag
+title: Auftrags-Agent
+role: Große Aufträge in Noahs Worten — plant, wartet auf „Los“, erledigt Recherche- und Schreibschritte, listet Noahs Schritte.
+location: desktop
+domains: [projects]
+model: abo_worker
+status: gebaut
+capabilities:
+  - Plan aus einem Satz (Claude-Abo ohne Werkzeuge)
+  - Schritte mit Web-Recherche, Ergebnisse als Dateien
+  - täglich wiederholen
+budget: "max. 40 Claude-Aufrufe/Tag für alle Aufträge, 10 Schritte je Auftrag, 15 min je Schritt (projects.py)"
+note: Hochladen, Bezahlen, Veröffentlichen, Anmelden macht Noah — Ace legt dafür alles fertig in den Auftragsordner.
+aliases: [auftrag, aufträge, projekt, projekte]

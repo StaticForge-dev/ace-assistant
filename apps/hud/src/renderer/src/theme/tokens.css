@@ -1,0 +1,98 @@
+/* Ace-OS design tokens (docs/m4-brief.md). Every component uses these — no raw hex values elsewhere. */
+@import "@fontsource-variable/sora";
+@import "@fontsource/rajdhani/500.css";
+@import "@fontsource/rajdhani/600.css";
+
+:root {
+  /* colour — PLAN §11 */
+  --void: #0a0612; /* ground */
+  --nebula: #140d22; /* glass panels */
+  --rim: #2e1d4a; /* hairlines */
+  --ion: #a855f7; /* active, glow */
+  --deep: #7c3aed; /* secondary fills */
+  --lumen: #e9d5ff; /* text */
+  --signal: #22d3ee; /* listening, live data */
+  --flare: #fb923c; /* approvals, warnings */
+  --alarm: #f43f5e; /* errors, kill switch */
+
+  --glass: color-mix(in oklab, var(--nebula) 72%, transparent);
+
+  /* Noah 2026-11-18: the bars in the Brain galaxy's vibe, but black and white („nicht so blau-lila … schwarz,
+     weiß, trotzdem passend“) — black glass the galaxy shines through, white hairlines like its threads, a
+     white shimmer like its signal dots; the colour comes from the galaxy alone */
+  --gx-glass: color-mix(in oklab, #000 62%, transparent);
+  --gx-edge: linear-gradient(
+    100deg,
+    color-mix(in oklab, white 30%, transparent),
+    color-mix(in oklab, white 8%, transparent) 50%,
+    color-mix(in oklab, white 30%, transparent)
+  );
+  --gx-edge-v: linear-gradient(
+    180deg,
+    color-mix(in oklab, white 32%, transparent),
+    color-mix(in oklab, white 6%, transparent)
+  );
+  --gx-fill: color-mix(in oklab, white 11%, transparent);
+  --gx-glow: 0 0 18px color-mix(in oklab, white 16%, transparent);
+  --text-dim: color-mix(in oklab, var(--lumen) 58%, var(--void));
+  --text-faint: color-mix(in oklab, var(--lumen) 34%, var(--void));
+  --glow-ion: 0 0 24px color-mix(in oklab, var(--ion) 45%, transparent);
+
+  /* type: Sora for reading, Rajdhani only for figures */
+  --font-ui: "Sora Variable", "Segoe UI", system-ui, sans-serif;
+  --font-figure: "Rajdhani", "Sora Variable", "Segoe UI", sans-serif;
+  --step--1: 0.8125rem; /* 13 */
+  --step-0: 0.9375rem; /* 15 */
+  --step-1: 1.125rem; /* 18 */
+  --step-2: 1.5rem; /* 24 */
+  --step-3: 2.25rem; /* 36 */
+  --step-4: 3.5rem; /* 56 — clock */
+
+  /* shape hierarchy: windows > controls > chips */
+  --radius-window: 14px;
+  --radius-control: 8px;
+  --radius-chip: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 260ms;
+  --dur-slow: 700ms;
+  --ease-leave: cubic-bezier(
+    0.55,
+    0,
+    1,
+    0.55
+  ); /* accelerate into the distance */
+  --ease-arrive: cubic-bezier(0.1, 0.7, 0.2, 1); /* settle softly */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  color: var(--lumen);
+  font-family: var(--font-ui);
+  font-size: var(--step-0);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}

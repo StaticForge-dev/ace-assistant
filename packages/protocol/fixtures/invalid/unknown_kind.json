@@ -1,0 +1,15 @@
+{
+  "v": "1.0.0",
+  "id": "env-x13",
+  "session_id": "sess-20260913-a",
+  "seq": 1,
+  "ts": "2026-09-13T10:00:00.000Z",
+  "correlation_id": null,
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "shell",
+  "payload": {
+    "cmd": "whoami"
+  },
+  "ack_required": false
+}

@@ -1,0 +1,14 @@
+name: trader
+title: Trader
+role: Wirtschaftskalender, Makro-Radar (T-60/T+0/T+60), Paper-Trading, Aces Playbook-Scanner.
+location: core
+domains: [macro, trading]
+model: keins # Regeln im Code; Live-Handel gesperrt
+status: gebaut
+capabilities:
+  - Wirtschaftskalender
+  - Makro-Radar
+  - Paper-Trading
+  - Playbook-Scanner
+budget: "Paper: 1 % Risiko je Trade, 3 Trades/Tag, 3 % Tagesverlust (trading.yaml); live gesperrt"
+aliases: [trading, händler, makro]

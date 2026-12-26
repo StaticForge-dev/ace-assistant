@@ -1,0 +1,13 @@
+{
+ "connector": "Shopify",
+ "tool": "mcp__claude_ai_Shopify__get-shop-info",
+ "reply": {
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "{\"ok\":true,\"credits_shown\":false}",
+  "permission_denials": [],
+  "num_turns": 2,
+  "stop_reason": "end_turn"
+ }
+}

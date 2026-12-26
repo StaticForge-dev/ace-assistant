@@ -1,0 +1,26 @@
+version: 1
+reviewed_at: 2026-12-06
+
+# Monthly cap for everything that runs for Ace (PLAN §15). Above it, or this file broken → Spar-Modus:
+# every operation with cost > 0 is refused (connector credits, metered providers), free functions run on.
+cap_eur: 100 # Noah 2026-11-06: 100 € (Claude API as the PC brain, M9b); before 60 (2026-11-04), 50, 30
+usd_to_eur: 0.92 # conservative rate for dollar positions (checked 2026-10-04)
+
+subscriptions:
+  elevenlabs_creator:
+    usd_per_month: 22 # first month 11 $; 121,000 credits/month, turbo v2.5 = 0.5 credit/character
+    since: 2026-10-01 # Noah booked it himself (monthly, not annual)
+  hetzner_vps:
+    eur_per_month: 7.13 # CAX11 (Arm, 2 vCPU, 4 GB) incl. IPv4, booked by Noah 2026-10-17
+    since: 2026-10-17
+  domain_mail:
+    eur_per_month: 2.50 # IONOS Mail Basic 5 + noahsyg.de: 1 €/month for 12 months, then 2.50 — the later price
+    since: 2026-11-04 # booked by Noah (ionos.de, 12-month term)
+  claude_pro:
+    eur_per_month: 20 # Noah 2026-12-06: his Claude subscription (Ace's brain, CLI), listed for the total
+    since: 2026-12-06 # date Noah told it; the booking itself is older
+  chatgpt_plus:
+    eur_per_month: 23 # Noah 2026-12-06: ChatGPT Plus (Codex reviews); 23 € = German price (sources 12/2026)
+    since: 2026-09-22
+
+providers: {}

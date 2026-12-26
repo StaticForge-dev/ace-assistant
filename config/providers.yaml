@@ -1,0 +1,120 @@
+version: 1
+reviewed_at: 2026-12-02
+
+providers:
+  claude_cli:
+    kind: subscription_cli
+    hosts: [desktop] # ADR 0002 / G2: never on the VPS
+    region: US
+    data_use: "Claude Pro/Max via official `claude` CLI; consumer terms, Noah's own account"
+    source: https://code.claude.com/docs/en/legal-and-compliance
+    allowed_data_classes: [public, personal, sensitive]
+    review_by: 2027-03-13
+
+  codex_cli:
+    kind: subscription_cli
+    hosts: [desktop] # ADR 0002 / G2
+    region: US
+    data_use: "ChatGPT plan via official `codex exec`; Noah's own account"
+    source: https://learn.chatgpt.com/docs/non-interactive-mode
+    allowed_data_classes: [public, personal, sensitive]
+    review_by: 2027-03-13
+
+  groq:
+    kind: free_api
+    hosts: [desktop, core]
+    region: US
+    data_use: "No retention of inference inputs/outputs by default; reliability/abuse logs up to 30 days; no free/paid difference stated"
+    source: https://console.groq.com/docs/your-data
+    allowed_data_classes: [public, personal] # Noah OK'd personal for Groq (PLAN §1)
+    review_by: 2027-03-13
+
+  anthropic_api:
+    kind: paid_api
+    hosts: []
+    region: US
+    data_use: "Commercial API: inputs/outputs not used for training by default; deleted after 30 days by default"
+    source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+    allowed_data_classes: [public, personal] # like Groq: never sensitive on the core (G2)
+    review_by: 2027-02-05
+
+  anthropic_api_desktop:
+    kind: paid_api
+    hosts: []
+    region: US
+    data_use: "Commercial API: inputs/outputs not used for training by default; deleted after 30 days by default"
+    source: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+    allowed_data_classes: [public, personal, sensitive]
+    review_by: 2027-02-06
+
+  cerebras:
+    kind: free_api
+    hosts: [desktop, core]
+    region: US
+    data_use: "Does not retain inference inputs/outputs; no right to train on service content"
+    source: https://www.cerebras.ai/privacy-policy
+    allowed_data_classes: [public, personal]
+    review_by: 2027-03-13
+
+  gemini_free:
+    kind: free_api
+    hosts: [desktop, core]
+    region: global
+    data_use: "Paid tier: content not used to improve products. Unpaid: human review, used to improve Google products; 'Do not submit sensitive, confidential, or personal information' (terms 2026-04-28)"
+    source: https://ai.google.dev/gemini-api/terms
+    allowed_data_classes: [public, personal]
+    review_by: 2027-03-13
+
+  omniroute_free:
+    kind: free_gateway
+    hosts: [desktop]
+    region: unknown # downstream free models vary
+    data_use: "Gateway to third-party free models; downstream retention unknown"
+    source: local OmniRoute install
+    allowed_data_classes: [public]
+    review_by: 2027-03-13
+
+  edge_tts:
+    kind: free_tts
+    hosts: [desktop]
+    region: global
+    data_use: "Unofficial Microsoft Edge read-aloud endpoint; spoken text leaves the PC"
+    source: PLAN §9 (Noah OK'd Edge for his own sentences)
+    allowed_data_classes: [public, personal] # sensitive speech → piper_local
+    review_by: 2027-03-13
+
+  elevenlabs_tts:
+    kind: tts
+    hosts: [desktop]
+    region: US
+    data_use: "ElevenLabs API; Ace's spoken answers leave the PC. Creator plan since 2026-10-01 (121,000 credits/month)"
+    source: Noah 2026-09-19 (wants a much more professional voice; PLAN §1 ElevenLabs per switch)
+    allowed_data_classes: [public, personal, sensitive]
+    review_by: 2027-03-19
+
+  groq_stt:
+    kind: free_stt
+    hosts: [desktop]
+    region: US
+    data_use: "Same terms as groq; audio of Noah's speech"
+    source: https://console.groq.com/docs/your-data
+    allowed_data_classes: [public, personal] # Privat-Modus → local_whisper
+    review_by: 2027-03-13
+
+  piper_local:
+    kind: local
+    hosts: [desktop]
+    region: local
+    data_use: "Runs on the PC; nothing leaves the machine"
+    source: local
+    allowed_data_classes: [public, personal, sensitive]
+    review_by: 2027-09-13
+
+  local_whisper:
+    kind: local
+    hosts: [desktop]
+    region: local
+    data_use: "faster-whisper on the PC; nothing leaves the machine"
+    source: local
+    allowed_data_classes: [public, personal, sensitive]
+    review_by: 2027-09-13

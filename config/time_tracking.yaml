@@ -1,0 +1,22 @@
+enabled: true
+idle_minutes: 5 # keine Maus/Tastatur so lange → die Minute zählt nicht
+areas:
+  trading:
+    - tradingview.exe
+    - metatrader.exe
+    - terminal64.exe # MetaTrader 5
+  content:
+    - capcut.exe
+    - adobe premiere pro.exe
+    - afterfx.exe
+    - photoshop.exe
+    - resolve.exe # DaVinci Resolve
+    - obs64.exe
+    - audacity.exe
+  business:
+    - code.exe # VS Code
+    - cursor.exe
+    - excel.exe
+    - winword.exe
+    - powerpnt.exe
+    - figma.exe

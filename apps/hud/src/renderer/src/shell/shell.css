@@ -1,0 +1,665 @@
+.os {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  /* Noah 2026-11-17: deep black space behind his Brain galaxy (the colour comes from the galaxy itself) */
+  background: #020104;
+}
+
+/* ---- the brain (Noah 2026-10-01): one full-bleed layer, windows on top ---- */
+.os__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.os__windows {
+  position: absolute;
+  inset: 108px 112px 96px 112px; /* docks left and right, voice bar below */
+  pointer-events: none; /* only the windows themselves take clicks (.ace-wl > *) */
+}
+
+/* ---- boot: bars slide in after the core ignited ---- */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.reveal--top {
+  transform: translateY(-14px);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- status bar ---- */
+.statusbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--space-5);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--void) 88%, transparent),
+    transparent
+  );
+}
+
+.ace-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.ace-mark__glyph {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-chip);
+  border: 1.5px solid var(--ion);
+  box-shadow: var(--glow-ion);
+  position: relative;
+}
+.ace-mark__glyph::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  background: var(--ion);
+  opacity: 0.85;
+}
+.ace-mark__glyph[data-state="offline"] {
+  border-color: var(--rim);
+  box-shadow: none;
+}
+.ace-mark__glyph[data-state="offline"]::after {
+  background: var(--rim);
+}
+.ace-mark__glyph[data-state="listening"] {
+  border-color: var(--signal);
+}
+.ace-mark__name {
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ace-mark__state {
+  color: var(--text-dim);
+  font-size: var(--step--1);
+}
+
+.clock {
+  text-align: center;
+  line-height: 1;
+}
+.clock__time {
+  font-family: var(--font-figure);
+  font-weight: 600;
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.clock__date {
+  color: var(--text-dim);
+  font-size: var(--step--1);
+  margin-top: 2px;
+}
+
+.vitals {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+.vital {
+  display: grid;
+  justify-items: end;
+  line-height: 1.1;
+}
+.vital__label {
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+.vital__value {
+  font-family: var(--font-figure);
+  font-weight: 600;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+.vital__value[data-unknown="true"] {
+  color: var(--text-faint);
+}
+
+.link-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--rim);
+  background: var(--glass);
+  font-size: var(--step--1);
+  color: var(--text-dim);
+}
+.link-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-chip);
+  background: var(--alarm);
+}
+.link-chip[data-connected="true"] .link-chip__dot {
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+/* Spar-Modus (PLAN §15): the whole chip red, it must not be overlooked */
+.link-chip[data-alarm="true"] {
+  border-color: color-mix(in oklab, var(--alarm) 70%, var(--rim));
+  background: color-mix(in oklab, var(--alarm) 22%, var(--glass));
+  color: var(--lumen);
+  font-weight: 560;
+}
+.link-chip[data-alarm="true"] .link-chip__dot {
+  box-shadow: 0 0 10px var(--alarm);
+}
+
+/* minimise Ace (Strg+M) — last thing on the right, like a window's own button */
+.minimize-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: var(--space-2);
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--rim);
+  background: var(--glass);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+.minimize-btn span {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text-dim);
+  transition: background 160ms ease;
+}
+.minimize-btn:hover,
+.minimize-btn:focus-visible {
+  border-color: var(--ion);
+  box-shadow: var(--glow-ion);
+  outline: none;
+}
+.minimize-btn:hover span,
+.minimize-btn:focus-visible span {
+  background: var(--ion);
+}
+.minimize-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- workspaces ---- */
+.workspaces {
+  position: absolute;
+  top: 64px;
+  left: var(--space-5);
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--rim);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+}
+.workspaces__tab {
+  all: unset;
+  cursor: pointer;
+  padding: 6px var(--space-4);
+  border-radius: calc(var(--radius-control) - 3px);
+  color: var(--text-dim);
+  font-size: var(--step--1);
+  transition:
+    color var(--dur-fast),
+    background var(--dur-fast);
+}
+.workspaces__tab:hover {
+  color: var(--lumen);
+}
+.workspaces__tab[aria-selected="true"] {
+  color: var(--lumen);
+  background: color-mix(in oklab, var(--ion) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ion) 55%, transparent);
+}
+.workspaces__tab:focus-visible {
+  outline: 2px solid var(--signal);
+}
+.workspaces__hint {
+  align-self: center;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+  padding: 0 var(--space-3) 0 var(--space-2);
+}
+
+/* ---- command palette ---- */
+.palette-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+  padding-top: 18vh;
+  background: color-mix(in oklab, var(--void) 55%, transparent);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+}
+.palette {
+  width: min(620px, 90vw);
+  border-radius: var(--radius-window);
+  border: 1px solid color-mix(in oklab, var(--ion) 45%, var(--rim));
+  background: color-mix(in oklab, var(--nebula) 92%, transparent);
+  box-shadow: var(--glow-ion);
+  overflow: hidden;
+}
+.palette__input {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--step-1);
+  border-bottom: 1px solid var(--rim);
+}
+.palette__input::placeholder {
+  color: var(--text-faint);
+}
+.palette__list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2);
+  max-height: 48vh;
+  overflow: auto;
+}
+.palette__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.palette__item[aria-selected="true"] {
+  color: var(--lumen);
+  background: color-mix(in oklab, var(--ion) 18%, transparent);
+}
+.palette__keys {
+  color: var(--text-faint);
+  font-size: var(--step--1);
+}
+.palette__empty {
+  padding: var(--space-4) var(--space-5);
+  color: var(--text-faint);
+}
+
+/* ---- voice bar ---- */
+.voicebar {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-5);
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: auto 336px minmax(200px, 420px) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--rim);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  z-index: 50;
+}
+.voicebar.reveal {
+  transform: translateY(14px);
+}
+.voicebar.reveal.is-in {
+  transform: none;
+}
+.voicebar[data-state="listening"] {
+  border-color: color-mix(in oklab, var(--signal) 55%, var(--rim));
+}
+.voicebar[data-state="speaking"],
+.voicebar[data-state="thinking"] {
+  border-color: color-mix(in oklab, var(--ion) 60%, var(--rim));
+  box-shadow: var(--glow-ion);
+}
+.voicebar__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.voicebar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-chip);
+  background: var(--rim);
+}
+.voicebar[data-state="sleeping"] .voicebar__dot {
+  background: var(--deep);
+}
+.voicebar[data-state="listening"] .voicebar__dot {
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+.voicebar[data-state="thinking"] .voicebar__dot,
+.voicebar[data-state="speaking"] .voicebar__dot {
+  background: var(--ion);
+  box-shadow: 0 0 10px var(--ion);
+}
+.voicebar__wave {
+  width: 336px;
+  height: 40px;
+}
+.voicebar__line {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--step--1);
+}
+.voicebar__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.voicebar__button {
+  all: unset;
+  cursor: pointer;
+  padding: 6px var(--space-3);
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--rim);
+  font-size: var(--step--1);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.voicebar__button:hover:not(:disabled) {
+  color: var(--lumen);
+  border-color: var(--ion);
+}
+.voicebar__button[aria-pressed="true"] {
+  color: var(--flare);
+  border-color: var(--flare);
+}
+.voicebar__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.voicebar__button:focus-visible {
+  outline: 2px solid var(--signal);
+}
+/* Noah 2026-11-23: Ace's own loudness, next to the buttons */
+.voicebar__volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--step--1);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.voicebar__volume input {
+  width: 96px;
+  accent-color: #ffffff;
+  cursor: pointer;
+}
+.voicebar__volume input:focus-visible {
+  outline: 2px solid var(--signal);
+}
+
+/* ---- dock ---- */
+/* Noah 2026-10-12: two docks, each kept between the workspaces and the voice bar — never over other bars */
+.dock {
+  position: absolute;
+  left: var(--space-5);
+  top: 108px;
+  bottom: 96px;
+  height: fit-content;
+  max-height: calc(100% - 204px);
+  margin-block: auto;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-window);
+  border: 1px solid var(--rim);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  z-index: 40;
+}
+.dock.reveal {
+  transform: translateX(-14px);
+}
+.dock--right {
+  left: auto;
+  right: var(--space-5);
+}
+.dock--right.reveal {
+  transform: translateX(14px);
+}
+.dock.reveal.is-in {
+  transform: none;
+}
+.dock__app {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-control);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast),
+    background var(--dur-fast);
+}
+.dock__app:hover:not(:disabled) {
+  color: var(--lumen);
+  background: color-mix(in oklab, var(--ion) 14%, transparent);
+}
+.dock__app:focus-visible {
+  outline: 2px solid var(--signal);
+}
+.dock__app:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.dock__app[data-open="true"] {
+  color: var(--lumen);
+}
+.dock__app[data-open="true"]::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 30%;
+  bottom: 30%;
+  width: 3px;
+  border-radius: var(--radius-chip);
+  background: var(--ion);
+  box-shadow: var(--glow-ion);
+}
+.dock--right .dock__app[data-open="true"]::before {
+  left: auto;
+  right: -9px;
+}
+/* low screens: icons only, the name stays in the tooltip */
+@media (max-height: 820px) {
+  .dock__label {
+    display: none;
+  }
+}
+.dock__app[data-waiting="true"] svg {
+  animation: dock-pulse 900ms var(--ease-out) infinite alternate;
+}
+@keyframes dock-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+.dock__label {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.dock__problem {
+  margin: 0;
+  max-width: 64px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--flare);
+}
+
+/* toasts also appear in Ace-OS (same component as the overlay), below the status bar */
+.os .ov-toasts {
+  top: 76px;
+  right: 112px; /* beside the right dock, never over it */
+  z-index: 60;
+}
+
+/* ---- side screen (second monitor) ---- */
+.side {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+/* float: Noah's own screen stays his — transparent ground, clicks pass through, windows see-through */
+.side--float {
+  background: transparent;
+}
+.side--float .side__windows {
+  pointer-events: none;
+}
+.side--float .ace-win-rnd,
+.side--float .ace-win {
+  pointer-events: auto;
+}
+.side--float .ace-win {
+  background: color-mix(in oklab, var(--nebula) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ion) 22%, transparent),
+    0 18px 60px color-mix(in oklab, var(--void) 75%, transparent);
+}
+/* full: Ace took the screen over (Noah agreed) */
+.side--full {
+  background:
+    radial-gradient(
+      120% 60% at 50% 0%,
+      color-mix(in oklab, var(--deep) 14%, transparent) 0%,
+      transparent 60%
+    ),
+    var(--void);
+}
+.side__windows {
+  position: absolute;
+  inset: var(--space-5);
+}
+
+/* ---- Noah 2026-11-17/18: every bar in the Brain galaxy's vibe, black and white ----
+   black glass the galaxy shines through, white hairlines like its threads, a white shimmer like its signal dots;
+   the colour on screen comes from the galaxy alone (Noah 18.11.: „nicht so blau-lila … schwarz, weiß“) */
+.workspaces,
+.voicebar,
+.dock,
+.link-chip,
+.minimize-btn {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--gx-glass), var(--gx-glass)) padding-box,
+    var(--gx-edge) border-box;
+  backdrop-filter: blur(16px) saturate(1.1);
+}
+.dock {
+  background:
+    linear-gradient(var(--gx-glass), var(--gx-glass)) padding-box,
+    var(--gx-edge-v) border-box;
+}
+.statusbar {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, #000 82%, transparent),
+    transparent
+  );
+}
+.clock__time {
+  color: white;
+  text-shadow: 0 0 18px color-mix(in oklab, white 30%, transparent);
+}
+.ace-mark__name,
+.workspaces__tab[aria-selected="true"],
+.dock__app[data-open="true"] {
+  color: white;
+}
+.ace-mark__glyph {
+  border-color: color-mix(in oklab, white 80%, transparent);
+  box-shadow: var(--gx-glow);
+}
+.ace-mark__glyph::after {
+  background: white;
+}
+.workspaces__tab[aria-selected="true"] {
+  background: var(--gx-fill);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, white 22%, transparent),
+    var(--gx-glow);
+}
+.dock__app:hover:not(:disabled) {
+  background: color-mix(in oklab, white 8%, transparent);
+}
+.dock__app[data-open="true"]::before {
+  background: white;
+  box-shadow: var(--gx-glow);
+}
+.voicebar__button {
+  border-color: color-mix(in oklab, white 16%, transparent);
+}
+.voicebar__button:hover:not(:disabled),
+.minimize-btn:hover,
+.minimize-btn:focus-visible {
+  color: white;
+  border-color: color-mix(in oklab, white 50%, transparent);
+  box-shadow: var(--gx-glow);
+}
+.minimize-btn:hover span,
+.minimize-btn:focus-visible span {
+  background: white;
+}
+.voicebar[data-state="speaking"],
+.voicebar[data-state="thinking"] {
+  box-shadow: var(--gx-glow);
+}
+/* Noah 18.11. 16:05: the old state rules coloured the border purple/cyan while talking — the white hairline
+   (border-box gradient) shows through a transparent border in every state */
+.voicebar[data-state] {
+  border-color: transparent;
+}
+.voicebar[data-state="thinking"] .voicebar__dot,
+.voicebar[data-state="speaking"] .voicebar__dot {
+  background: white;
+  box-shadow: var(--gx-glow);
+}
+/* Noah 18.11.: no purple dot next to „Mikro aus“ / asleep — a quiet grey-white one */
+.voicebar__dot {
+  background: color-mix(in oklab, white 22%, transparent);
+}
+.voicebar[data-state="sleeping"] .voicebar__dot {
+  background: color-mix(in oklab, white 45%, transparent);
+}

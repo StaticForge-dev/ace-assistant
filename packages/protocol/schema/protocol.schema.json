@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ace.local/protocol/1.0.0",
+  "title": "Ace 2.0 wire protocol (HUD <-> Desktop <-> Core)",
+  "description": "Single source of truth. Generated to pydantic + zod by gen/generate.py. Definitions must be declared before they are referenced. Patterns use a portable subset (anchored, ASCII, no dot, no negated classes); lengths count Unicode code points; integers stay within the JS safe range.",
+  "x-protocol-version": "1.1.0",
+  "$defs": {
+    "Timestamp": {
+      "description": "ISO-8601 UTC with Z, optional milliseconds (JS toISOString format)",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{3})?Z$"
+    },
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "SemVer": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "ProtocolV1": {
+      "description": "Envelope version; only major 1 is accepted by this build",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$"
+    },
+    "ToolName": {
+      "description": "Dotted tool name, e.g. app.open or shopify.update_price",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "Domain": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "EventKind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+    },
+    "ErrorCode": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "DataClass": {
+      "type": "string",
+      "enum": ["public", "personal", "sensitive"]
+    },
+    "Risk": {
+      "description": "Policy outcome class: auto = autonom, ask = fragen, blocked = gesperrt",
+      "type": "string",
+      "enum": ["auto", "ask", "blocked"]
+    },
+    "Target": {
+      "type": "string",
+      "enum": ["core", "desktop"]
+    },
+    "ProvenanceSource": {
+      "type": "string",
+      "enum": [
+        "noah",
+        "web",
+        "mail",
+        "file",
+        "telegram_attachment",
+        "tool",
+        "system"
+      ]
+    },
+    "CommandStatus": {
+      "type": "string",
+      "enum": ["ok", "error", "needs_approval", "needs_reconciliation"]
+    },
+    "JobStatus": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "leased",
+        "running",
+        "succeeded",
+        "failed",
+        "timed_out",
+        "cancelled",
+        "needs_reconciliation"
+      ]
+    },
+    "Decision": {
+      "type": "string",
+      "enum": ["approved", "denied"]
+    },
+    "ApprovalChannel": {
+      "type": "string",
+      "enum": ["voice", "hud", "telegram"]
+    },
+    "UploadState": {
+      "type": "string",
+      "enum": ["pending", "partial", "verified", "failed"]
+    },
+    "WindowType": {
+      "type": "string",
+      "enum": [
+        "stats",
+        "list",
+        "table",
+        "chart",
+        "log",
+        "markdown",
+        "browser",
+        "media",
+        "canvas",
+        "form",
+        "calendar"
+      ]
+    },
+    "Workspace": {
+      "type": "string",
+      "enum": ["trading", "content", "business", "system"]
+    },
+    "Monitor": {
+      "description": "Where a window belongs on Noah's desk: os = Ace-OS on the main screen, side = the window surface on the second screen (falls back to os when there is only one), overlay = the transparent overlay above the main screen",
+      "type": "string",
+      "enum": ["os", "side", "overlay"]
+    },
+    "Error": {
+      "description": "Readable error for the HUD; never a stack trace.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message_de", "retryable"],
+      "properties": {
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "message_de": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "retryable": { "type": "boolean" },
+        "details": { "type": "object" }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "ts"],
+      "properties": {
+        "source": { "$ref": "#/$defs/ProvenanceSource" },
+        "ref": { "type": "string", "maxLength": 2048 },
+        "ts": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "ResumePoint": {
+      "description": "Where the previous session stopped: every envelope of that session up to last_acked_seq was persisted by the peer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "last_acked_seq"],
+      "properties": {
+        "session_id": { "$ref": "#/$defs/Id" },
+        "last_acked_seq": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Handshake": {
+      "description": "First envelope of a connection. session_id is freshly chosen by the connecting device; resume names the previous session, or null on first contact.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "device_token",
+        "protocol_version",
+        "capabilities",
+        "session_id",
+        "resume"
+      ],
+      "properties": {
+        "device_id": { "$ref": "#/$defs/Id" },
+        "device_token": { "type": "string", "minLength": 16, "maxLength": 512 },
+        "protocol_version": { "$ref": "#/$defs/SemVer" },
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 64 },
+          "maxItems": 256
+        },
+        "session_id": { "$ref": "#/$defs/Id" },
+        "resume": {
+          "anyOf": [{ "$ref": "#/$defs/ResumePoint" }, { "type": "null" }]
+        }
+      }
+    },
+    "Ack": {
+      "description": "Cumulative acknowledgement: every envelope of session_id from the peer with seq up to acked_seq was received and persisted. Receivers keep a persisted high-water mark per sender and session and drop envelopes at or below it as duplicates.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "acked_seq"],
+      "properties": {
+        "session_id": { "$ref": "#/$defs/Id" },
+        "acked_seq": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "Command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tool",
+        "args",
+        "target",
+        "job_id",
+        "idempotency_key",
+        "provenance"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "tool": { "$ref": "#/$defs/ToolName" },
+        "args": { "type": "object" },
+        "target": { "$ref": "#/$defs/Target" },
+        "job_id": { "anyOf": [{ "$ref": "#/$defs/Id" }, { "type": "null" }] },
+        "idempotency_key": { "$ref": "#/$defs/Id" },
+        "approval_id": { "$ref": "#/$defs/Id" },
+        "provenance": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Provenance" },
+          "minItems": 1
+        }
+      }
+    },
+    "CommandResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command_id", "status"],
+      "properties": {
+        "command_id": { "$ref": "#/$defs/Id" },
+        "status": { "$ref": "#/$defs/CommandStatus" },
+        "result": {},
+        "error": { "$ref": "#/$defs/Error" }
+      }
+    },
+    "Event": {
+      "description": "Audit event in hash chain `chain`. hash = sha256 hex of canonical JSON (ace_protocol.canonical) of this object without its hash field. index 0 is the genesis with prev_hash null; every later event carries the hash of index minus one of the same chain. Verified by verify_chain on ingestion.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "chain",
+        "index",
+        "ts",
+        "correlation_id",
+        "actor",
+        "kind",
+        "domain",
+        "risk",
+        "data_class",
+        "provenance",
+        "payload_redacted",
+        "prev_hash",
+        "hash"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "chain": { "$ref": "#/$defs/Id" },
+        "index": { "type": "integer", "minimum": 0 },
+        "ts": { "$ref": "#/$defs/Timestamp" },
+        "correlation_id": {
+          "anyOf": [{ "$ref": "#/$defs/Id" }, { "type": "null" }]
+        },
+        "actor": { "$ref": "#/$defs/Id" },
+        "kind": { "$ref": "#/$defs/EventKind" },
+        "domain": { "$ref": "#/$defs/Domain" },
+        "risk": { "$ref": "#/$defs/Risk" },
+        "data_class": { "$ref": "#/$defs/DataClass" },
+        "provenance": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Provenance" }
+        },
+        "payload_redacted": { "type": "object" },
+        "prev_hash": {
+          "anyOf": [{ "$ref": "#/$defs/Sha256" }, { "type": "null" }]
+        },
+        "hash": { "$ref": "#/$defs/Sha256" }
+      }
+    },
+    "JobLease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "expires"],
+      "properties": {
+        "owner": { "$ref": "#/$defs/Id" },
+        "expires": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "JobBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_steps", "max_seconds"],
+      "properties": {
+        "max_steps": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "max_seconds": { "type": "integer", "minimum": 1, "maximum": 86400 }
+      }
+    },
+    "Job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "agent",
+        "goal",
+        "target",
+        "status",
+        "lease",
+        "attempts",
+        "budget",
+        "created_by",
+        "correlation_id",
+        "idempotency_key",
+        "tainted",
+        "error"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "agent": { "$ref": "#/$defs/Id" },
+        "goal": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "target": { "$ref": "#/$defs/Target" },
+        "status": { "$ref": "#/$defs/JobStatus" },
+        "lease": {
+          "anyOf": [{ "$ref": "#/$defs/JobLease" }, { "type": "null" }]
+        },
+        "attempts": { "type": "integer", "minimum": 0 },
+        "budget": { "$ref": "#/$defs/JobBudget" },
+        "created_by": { "$ref": "#/$defs/Id" },
+        "correlation_id": {
+          "anyOf": [{ "$ref": "#/$defs/Id" }, { "type": "null" }]
+        },
+        "idempotency_key": { "$ref": "#/$defs/Id" },
+        "tainted": { "type": "boolean" },
+        "result": {},
+        "error": { "anyOf": [{ "$ref": "#/$defs/Error" }, { "type": "null" }] }
+      }
+    },
+    "ApprovalRequest": {
+      "description": "Asks Noah to allow exactly one action. canonical_args_hash = sha256 hex of canonical JSON of the object with keys args, target, tool. Executors accept only an unexpired, unused approval whose tool, target and hash match the command exactly.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tool",
+        "canonical_args_hash",
+        "args_preview",
+        "risk_text",
+        "target",
+        "actor",
+        "nonce",
+        "expires_at"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "tool": { "$ref": "#/$defs/ToolName" },
+        "canonical_args_hash": { "$ref": "#/$defs/Sha256" },
+        "args_preview": { "type": "string", "maxLength": 2000 },
+        "risk_text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "target": { "$ref": "#/$defs/Target" },
+        "actor": { "$ref": "#/$defs/Id" },
+        "nonce": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "expires_at": { "$ref": "#/$defs/Timestamp" }
+      }
+    },
+    "ApprovalDecision": {
+      "description": "Noah's answer to one ApprovalRequest; must echo its nonce. Single use.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approval_id",
+        "decision",
+        "decided_by",
+        "decided_at",
+        "nonce",
+        "channel"
+      ],
+      "properties": {
+        "approval_id": { "$ref": "#/$defs/Id" },
+        "decision": { "$ref": "#/$defs/Decision" },
+        "decided_by": { "$ref": "#/$defs/Id" },
+        "decided_at": { "$ref": "#/$defs/Timestamp" },
+        "nonce": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "channel": { "$ref": "#/$defs/ApprovalChannel" }
+      }
+    },
+    "Tool": {
+      "description": "Tool registration; risk_dynamic = the policy computes risk per call (risk_for(args)).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "domain",
+        "description",
+        "params",
+        "risk",
+        "risk_dynamic",
+        "readonly",
+        "data_class_out",
+        "target",
+        "idempotent",
+        "mutating"
+      ],
+      "properties": {
+        "name": { "$ref": "#/$defs/ToolName" },
+        "version": { "$ref": "#/$defs/SemVer" },
+        "domain": { "$ref": "#/$defs/Domain" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "params": { "type": "object" },
+        "risk": { "$ref": "#/$defs/Risk" },
+        "risk_dynamic": { "type": "boolean" },
+        "readonly": { "type": "boolean" },
+        "data_class_out": { "$ref": "#/$defs/DataClass" },
+        "target": { "$ref": "#/$defs/Target" },
+        "idempotent": { "type": "boolean" },
+        "mutating": { "type": "boolean" }
+      }
+    },
+    "Artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "sha256",
+        "mime",
+        "size",
+        "source",
+        "created_at",
+        "retention_until",
+        "upload_state"
+      ],
+      "properties": {
+        "artifact_id": { "$ref": "#/$defs/Id" },
+        "sha256": { "$ref": "#/$defs/Sha256" },
+        "mime": { "type": "string", "pattern": "^[a-z]+/[A-Za-z0-9.+-]+$" },
+        "size": { "type": "integer", "minimum": 0, "maximum": 2147483648 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "retention_until": {
+          "anyOf": [{ "$ref": "#/$defs/Timestamp" }, { "type": "null" }]
+        },
+        "upload_state": { "$ref": "#/$defs/UploadState" }
+      }
+    },
+    "WindowSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[!-~]+$",
+          "maxLength": 4096
+        },
+        "text_fragment": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "WindowAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label_de"],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "label_de": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tool": { "$ref": "#/$defs/ToolName" },
+        "args": { "type": "object" }
+      }
+    },
+    "Window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "workspace",
+        "monitor",
+        "data",
+        "actions"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "type": { "$ref": "#/$defs/WindowType" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "workspace": { "$ref": "#/$defs/Workspace" },
+        "monitor": { "$ref": "#/$defs/Monitor" },
+        "data": { "type": "object" },
+        "source": { "$ref": "#/$defs/WindowSource" },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WindowAction" },
+          "maxItems": 20
+        }
+      }
+    },
+    "Envelope": {
+      "description": "Every message on every boundary; kind selects the payload model. seq starts at 0 and increases by exactly 1 per envelope for each pair of sender_device and session_id; receivers persist a high-water mark per pair, drop duplicates at or below it and acknowledge cumulatively with Ack.",
+      "type": "object",
+      "additionalProperties": false,
+      "x-discriminator": {
+        "property": "kind",
+        "payload": "payload",
+        "mapping": {
+          "handshake": "Handshake",
+          "ack": "Ack",
+          "command": "Command",
+          "command_result": "CommandResult",
+          "event": "Event",
+          "job": "Job",
+          "approval_request": "ApprovalRequest",
+          "approval_decision": "ApprovalDecision",
+          "tool": "Tool",
+          "artifact": "Artifact",
+          "window": "Window",
+          "error": "Error"
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "session_id",
+        "seq",
+        "ts",
+        "correlation_id",
+        "sender_device",
+        "recipient_device",
+        "ack_required"
+      ],
+      "properties": {
+        "v": { "$ref": "#/$defs/ProtocolV1" },
+        "id": { "$ref": "#/$defs/Id" },
+        "session_id": { "$ref": "#/$defs/Id" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "ts": { "$ref": "#/$defs/Timestamp" },
+        "correlation_id": {
+          "anyOf": [{ "$ref": "#/$defs/Id" }, { "type": "null" }]
+        },
+        "sender_device": { "$ref": "#/$defs/Id" },
+        "recipient_device": { "$ref": "#/$defs/Id" },
+        "ack_required": { "type": "boolean" }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "v": "1.0.0",
+  "id": "env-0001",
+  "session_id": "sess-20260913-a",
+  "seq": 0,
+  "ts": "2026-09-13T10:00:00.000Z",
+  "correlation_id": null,
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "handshake",
+  "payload": {
+    "device_id": "desktop-noah",
+    "device_token": "dt_0123456789abcdef",
+    "protocol_version": "1.0.0",
+    "capabilities": [
+      "window",
+      "voice",
+      "files"
+    ],
+    "session_id": "sess-20260913-a",
+    "resume": {
+      "session_id": "sess-20260912-z",
+      "last_acked_seq": 41
+    }
+  },
+  "ack_required": true
+}

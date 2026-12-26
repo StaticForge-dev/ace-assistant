@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*/ts"
+# Install scripts are blocked by default; only these may run (they download their platform binaries).
+# No minimumReleaseAgeExclude entries: a too-new release is avoided by pinning an older version (PROGRESS, M0).
+allowBuilds:
+  esbuild: true
+  electron: true

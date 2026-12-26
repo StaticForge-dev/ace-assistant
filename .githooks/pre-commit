@@ -1,0 +1,8 @@
+#!/bin/sh
+# Tests must be green before every commit (CLAUDE.md). --no-verify is blocked by the bash guard.
+set -e
+uv run python packages/protocol/gen/generate.py --check
+uv run ruff check .
+uv run pytest
+pnpm -r test
+pnpm -r typecheck

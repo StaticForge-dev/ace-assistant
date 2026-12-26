@@ -1,0 +1,12 @@
+# Maximum price per call of every paid connector tool (M6i, PLAN §13b). PROTECTED: Ace can never write it.
+# A paid tool without a price here, or this list older than 30 days → refused (fail-closed). A provider that
+# reports more than the price here blocks the tool until it is re-priced.
+# Units as in connectors.yaml (Gamma: decks, Lovable: messages, Higgsfield: credits).
+version: "2026-10-04.1"
+checked_at: 2026-10-04
+
+tools:
+  mcp__claude_ai_Gamma__generate: { max_cost: 1 } # one deck per call
+  mcp__claude_ai_Gamma__generate_from_template: { max_cost: 1 }
+  mcp__claude_ai_Lovable__create_project: { max_cost: 1 } # one message per call
+  mcp__claude_ai_Lovable__send_message: { max_cost: 1 }

@@ -1,0 +1,26 @@
+{
+  "v": "1.0.0",
+  "id": "env-x8",
+  "session_id": "sess-20260913-a",
+  "seq": 2,
+  "ts": "2026-09-13T10:00:01.000Z",
+  "correlation_id": null,
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "command",
+  "payload": {
+    "id": "cmd-7",
+    "tool": "OpenApp",
+    "args": {},
+    "target": "desktop",
+    "job_id": null,
+    "idempotency_key": "idem-cmd-7",
+    "provenance": [
+      {
+        "source": "noah",
+        "ts": "2026-09-13T10:00:00.100Z"
+      }
+    ]
+  },
+  "ack_required": true
+}

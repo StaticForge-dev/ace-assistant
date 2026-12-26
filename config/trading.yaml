@@ -1,0 +1,48 @@
+version: 1
+stage: paper
+live_enabled: false
+
+paper:
+  start_usdt: 70000 # simulated account — Noah 2026-11-21: like his TradingView paper account (70.000 $)
+
+risk:
+  per_trade_pct: 1 # Trading-Plan-Vorlage: max. 1 % per trade (non-negotiable)
+  max_position_pct: 30 # Noah 2026-11-26 („du hast die Entscheidung“, Claude: 30 %): höchstens so viel vom Konto steckt in EINER Position — ein enger Stop band sonst fast alles (BTC 25.11. ~87 %); das Risiko bleibt 1 %, mit sehr engem Stop dann weniger
+  daily_loss_pct: 3 # = 3 losing trades at 1 % (Brain: fester Tages-Verlust-Limit gegen Revenge-Trading)
+  max_trades_per_day: 100 # Noah 2026-11-24: „keine Grenze, die ihn abhält, so viel wie er für sinnvoll hält“ — 100 = nur Notbremse gegen einen Programmfehler; gegen Geld-Verbrennen bleiben Tages-Verlust-Stopp, Pause nach Verlust, 1 % Risiko, CRV (vorher 3: Raschke im Brain)
+  min_rr: 1.5 # Vorlage: CRV-Ziel ≥ 1,5–2
+  cooldown_after_loss_min: 30 # Vorlage: „kein Revenge-Trade nach Verlust“
+
+arena:
+  per_trade_pct: 1 # risk per trade (a position is also capped by max_position_pct)
+  max_position_pct: 3 # share of the account per position: 70.000 → 2.100 USDT, ~30 open at once (19.12.: was 6, too few for 50–100 trades/day)
+  max_trades_per_day: 300 # only a brake against a program error
+  refill_below_pct: 15 # account under 15 % of the start → a fresh 70.000 (history and lessons stay)
+  picks: 10 # new trades per look at most (a look every 15 min)
+  min_stop_pct: 1.5 # 21.12.: stop at least 1.5 % from the entry — 89 closed trades: under 0.7 % 9 of 9 stopped (Ø −1.11 R), 0.7–1.5 % Ø −0.35 R, above Ø +0.07 R
+
+allowlist: [BTC/USDT, ETH/USDT, SOL/USDT, BNB/USDT, XRP/USDT, DOGE/USDT, ADA/USDT, AVAX/USDT, LINK/USDT, LTC/USDT, NEAR/USDT, UNI/USDT, TRX/USDT, SUI/USDT, INJ/USDT, AAVE/USDT, ARB/USDT, QNT/USDT, WLD/USDT, ENA/USDT, XLM/USDT, HBAR/USDT, BCH/USDT, ICP/USDT, FIL/USDT, DOT/USDT, TIA/USDT, APT/USDT, SEI/USDT, ATOM/USDT, STRK/USDT, CAKE/USDT, ALGO/USDT, ETHFI/USDT, SAND/USDT, OP/USDT, PYTH/USDT, ORDI/USDT, CRV/USDT, GALA/USDT, RUNE/USDT, LDO/USDT] # Noah 2026-10-12: „alles traden, was Sinn macht“ (vorher nur BTC/ETH laut Vorlage); 2026-11-22 „viele Märkte“ → 18; 2026-11-24 „lieber mehr“ → 45 (+ 9 nur Arena); 2026-11-25: ZRO/RENDER/POL zu jung (Backtest braucht 730 + 205 Tage Tageskerzen) → nur Arena, 42; Grenzen gelten über alle zusammen
+arena_extra: [ZRO/USDT, RENDER/USDT, POL/USDT, TRUMP/USDT, WLFI/USDT, HYPE/USDT, XAUT/USDT, ONDO/USDT, PENGU/USDT, ASTER/USDT, MMT/USDT, SAHARA/USDT] # Noah 2026-11-24 „lieber mehr Märkte“ (z. B. Trump-Coin): zu jung für den Backtest (2 Jahre + 200-Tage-Schnitt, ab Binance-Start ~935 Tage; ZRO ab ~01/2027, RENDER ~02/2027, POL ~04/2027) → nur die Paper-Arena handelt sie
+spot_only: false # Noah 2026-11-24: Paper darf auch Short (z. B. nach einer schlechten Zahl), weiter ohne Hebel: Größe nie über dem freien Kapital (vorher: Vorlage „Spot only“)
+fee_pct: 0.1 # taker fee per side (market orders: stops, Noah's own entries) — OKX spot, = Binance
+max_hold_hours: 8 # Noah 2026-11-22: automatic paper trades (scanner, arena) close at market after 8 h — backtest the same
+maker_fee_pct: 0.08 # Noah 2026-11-22 „Ja, Limit-Orders“ + OKX: scanner/arena entries and every target rest as limit orders
+
+proposals: [] # all values confirmed (Noah 2026-10-06 → Claude)
+
+# Ace's playbook (ace_core/playbook.py): setups from the Brain page „Trading-Setups (Anfänger)“, written down
+# mechanically. A setup trades paper only after it passed the backtest (2 years, fees + slippage, the newer
+# 30 % as out-of-sample test); the others are only observed. Thresholds are fixed BEFORE looking at results —
+# never tuned to them (Backtesting-Methodik: kein Cherry-Picking).
+playbook:
+  enabled: [trend_pullback, sweep_reclaim, volume_breakout]
+  rr: 2 # Brain: R:R mind. 1:2
+  regime_sma_days: 200 # Paul Tudor Jones: no long under the 200-day average
+  backtest_days: 730
+  oos_share: 0.3
+  min_trades_oos: 20
+  min_pf_oos: 1.2
+  min_expectancy_r: 0.05
+  min_pf_is: 1.0
+  slippage_pct: 0.02
+  report_max_age_days: 8

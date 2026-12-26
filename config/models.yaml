@@ -1,0 +1,34 @@
+version: 1
+
+stages:
+  voice_brain: # conversation, tools, routing (Noah's own sentences)
+    - { provider: claude_cli, model: default }
+    - { provider: anthropic_api_desktop, model: claude-haiku-5-5 }
+    - { provider: groq, model: openai/gpt-oss-120b } # emergency only: API down (since 2026-11-08 a full cap asks Noah and uses the subscription, never Groq)
+    - { provider: cerebras, model: gpt-oss-120b }
+    - { provider: claude_cli, model: default } # sensitive / Privat-Modus only (desktop)
+  voice_brain_complex: # Noah 2026-11-06: „bei komplexen Dingen Opus“ (claude_voice.is_complex)
+    - { provider: claude_cli, model: default } # Noah 2026-11-24: subscription only
+    - { provider: anthropic_api_desktop, model: claude-opus-5-5 }
+    - { provider: anthropic_api_desktop, model: claude-sonnet-5-5 }
+    - { provider: groq, model: openai/gpt-oss-120b }
+    - { provider: cerebras, model: gpt-oss-120b }
+    - { provider: claude_cli, model: default }
+  server_brain: # the core's Telegram answers with the PC off (Noah 2026-11-05) — since 2026-11-24 the API is off (providers.yaml hosts: []), Groq answers
+    - { provider: anthropic_api, model: claude-sonnet-5-5 } # Noah 2026-11-05: Sonnet, the middle way (~0.6 ct)
+    - { provider: groq, model: openai/gpt-oss-120b }
+  public_worker: # news, web research, trends — public content only (no billed Gemini since 2026-12-03)
+    - { provider: groq, model: openai/gpt-oss-120b }
+    - { provider: omniroute_free, model: gratis }
+  subscription_worker: # everything sensitive, multi-step, code, vision
+    - { provider: claude_cli, model: default }
+    - { provider: codex_cli, model: default }
+  reviewer:
+    - { provider: codex_cli, model: default }
+  stt:
+    - { provider: groq_stt, model: whisper-large-v3-turbo }
+    - { provider: local_whisper, model: small }
+  tts:
+    - { provider: elevenlabs_tts, model: eleven_v3_conversational } # only with ELEVENLABS_API_KEY; v3 since 2026-12-14
+    - { provider: edge_tts, model: de-DE-ConradNeural }
+    - { provider: piper_local, model: de_DE-thorsten-medium }

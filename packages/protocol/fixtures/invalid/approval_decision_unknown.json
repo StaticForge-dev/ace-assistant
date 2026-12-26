@@ -1,0 +1,20 @@
+{
+  "v": "1.0.0",
+  "id": "env-x14",
+  "session_id": "sess-20260913-a",
+  "seq": 12,
+  "ts": "2026-09-13T10:11:00.000Z",
+  "correlation_id": "corr-shop-2",
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "approval_decision",
+  "payload": {
+    "approval_id": "apr-1",
+    "decision": "maybe",
+    "decided_by": "noah",
+    "decided_at": "2026-09-13T10:10:40.000Z",
+    "nonce": "n0nce-8f3a2c1d9e7b",
+    "channel": "telegram"
+  },
+  "ack_required": true
+}

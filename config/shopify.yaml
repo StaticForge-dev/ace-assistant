@@ -1,0 +1,12 @@
+enabled: false
+
+shop: example-shop.myshopify.com # always *.myshopify.com
+api_version: "2026-07" # pinned Admin API version — changed on purpose, never by Ace
+poll_s: 300 # orders every 5 minutes (PLAN §14: polling, no webhooks)
+currency: EUR
+
+blockers:
+  - { id: payments, text: "Zahlungsanbieter einrichten (Shopify Payments oder PayPal)" }
+  - { id: downloads, text: "App für digitale Downloads installieren und Produkte verknüpfen" }
+  - { id: gewerbe, text: "Gewerbe anmelden" }
+  - { id: rechtstexte, text: "Rechtstexte hinterlegen (Impressum, AGB, Widerruf, Datenschutz)" }

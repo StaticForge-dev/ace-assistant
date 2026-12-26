@@ -1,0 +1,98 @@
+# Ace 2.0 — Posten (M6d, PLAN §12/§14). PROTECTED: Ace can never write this file (policy.yaml).
+# Only the channels listed here can ever get a post from Ace (allowlist). Keys/tokens are secrets → .env.
+# YouTube: each channel's "visibility" decides; TikTok only as a draft.
+enabled: true # true once Noah has connected at least one account
+# Google dropped the "unverified project → private" lock (quota_and_compliance_audits, updated 2026-11-23, read
+# 2026-12-09): public uploads work within the default quota (100 videos.insert/day) without an audit. false would
+# force every YouTube upload private, whatever "visibility" says. yt-main itself stays private (its visibility).
+youtube_audit_passed: true
+
+channels:
+  yt-main:
+    platform: youtube
+    label: "My Channel"
+    visibility: private
+    account_id: UCexampleChannel00000001
+  # Noah 2026-12-12: TikTok campaign clips go to Demo Clips (display name "Clips", already English streamer
+  # clips, 57 videos) — not a trading account; checked via user/info + video/list
+  tt-main:
+    platform: tiktok
+    label: "TikTok Demo Clips"
+    visibility: private # TikTok: always a draft (app inbox), Noah posts it in the app
+    account_id: "-000ExampleAccountOne"
+    foreign_clips: true
+  # Noah 2026-12-09: 6demoboy7 — YouTube stays the clip channel; TikTok DemoBoy off for clips since 12.12.
+  tt-clips:
+    platform: tiktok
+    label: "TikTok 6demoboy7"
+    visibility: private # TikTok: always a draft, Noah posts it in the app
+    account_id: "-000ExampleAccountTwo"
+    foreign_clips: false
+  yt-clips:
+    platform: youtube
+    label: "6demoboy7"
+    visibility: public # Shorts must be public to count for the campaign; Codex reviews each post (Noah 9.12.)
+    account_id: UCexampleChannel00000002
+    foreign_clips: true
+#  yt-main:
+#    platform: youtube # youtube | instagram | tiktok
+#    label: "Noah – Trading"
+#    visibility: private # private | unlisted | public
+#    foreign_clips: false # true = campaign clips of other creators may go here (the English clip accounts only)
+#  ig-main:
+#    platform: instagram
+#    label: "@noah"
+#  tt-main:
+#    platform: tiktok
+#    label: "@noah"
+
+# GTA 6 (Noah 2026-11-15): foreign clips only from creators who allow clipping — each entry with the https page
+# where they say so (Noah confirms). name = the creator as Twitch/YouTube shows it (the post says „Clip: <name>“),
+# twitch = login → ClipCutter's chat watcher records that chat (start of Ace). Empty = nothing foreign is posted.
+# Noah 2026-11-16: permission = a clipping campaign Noah joined (Content Rewards/Vyro/Clipster); its rules go here.
+# Noah 2026-12-05: ONLY big English-speaking creators (MrBeast, Marlon, Casey, N3on …), never German ones.
+clip_creators:
+  # Noah joined 2026-12-06 (Reach/Content Rewards, „$25,000 Casey 30 Day“). Rules read by Claude: #Casey + his name
+  # in the text, English, TikTok/Reels/Shorts, no logos, nothing negative, link into Content Rewards within 30 min
+  # (Noah by hand), ≥ 50 % English-speaking audience (account level). YouTube is @CaseyHimself (@casey is someone else).
+  - name: "Casey"
+    twitch: casey
+    youtube: caseyhimself
+    youtube_id: UCexampleChannel00000003 # @CaseyHimself's channel (read 11.12.): its feed → clips by itself
+    source: https://reachclipping.com/Casey
+    hashtag: casey
+    ad: "#ad" # paid campaign → disclosed at the start (EU/FTC); the Casey rules do not forbid it
+    until: 2026-12-21
+    platforms: [tiktok, instagram, youtube]
+#  - name: "Beispiel"              # as Twitch/YouTube shows the creator
+#    twitch: beispiel              # Twitch login → chat watcher; ONLY clips from this channel count
+#    youtube: beispiel             # YouTube handle (without @); ONLY clips from this channel count
+#    source: https://…             # the campaign page (rules)
+#    hashtag: beispiel             # the campaign's required tag → "#beispiel" in every post
+#    ad: "#ad"                     # the disclosure the campaign wants at the START of the caption
+#    until: 2026-12-15             # the campaign's last day — nothing due after it
+#    platforms: [tiktok, youtube]  # the apps the campaign names (required, never empty)
+# Noah 2026-12-06: or the creator's OWN public permission to clip — no campaign, then only:
+#  - name: "Beispiel"
+#    permission: public              # source = the creator's own post/page saying clips are allowed
+#    source: https://…
+#    twitch: beispiel                # at least one channel id (twitch/youtube): only his own clips count
+#    # optional: platforms, until, hashtag (only a missing key means „all“/„no end“)
+# Only campaigns whose rules are ALL these fields (Codex 16.04): a campaign with rules Ace cannot check
+# (two members per clip, audience, no AI edits …) is never listed here — Noah submits those by hand.
+# foreign clips per platform and day, spread 11–21 Uhr (Noah: start ~5–10, raise while the reach holds)
+clips_per_day: 5
+# Noah 2026-12-06: start small and raise by itself — 2 a day per platform, +2 every 7 days, at most 20 per
+# account (more reach = more campaigns/accounts, not one flooded account). Replaces clips_per_day while set.
+clips_ramp:
+  since: 2026-12-06
+  start: 2
+  step: 2
+  every_days: 7
+  most: 20
+
+# Deterministic caption checks (PLAN §12): only these links, @mentions and hashtags; extra banned words.
+allowed_link_domains: []
+allowed_mentions: []
+hashtags: [trading, daytrading, bitcoin, crypto, mindset, disziplin, börse, finanzen, tradingpsychologie, streamer, livestream, clips, shorts] # gta6 out 11.12.: it went on Casey clips that are no GTA; streamer/livestream/clips/shorts for campaign clips (Noah 12.12.)
+banned_words: []

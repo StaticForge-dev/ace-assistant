@@ -1,0 +1,22 @@
+# Ace 2.0 — Business-Postfach (M6b, PLAN §14). PROTECTED: Ace can never write this file (policy.yaml).
+# Login + server names are secrets → .env / Windows Credential Manager: MAIL_IMAP_HOST, MAIL_SMTP_HOST, MAIL_USER,
+# MAIL_PASSWORD (optional MAIL_ADDRESS). Without them the mail window says "nicht verbunden" and nothing runs.
+# Autonomy limits (auto-reply on/off, replies per sender, allowed links) live in policy.yaml → limits.mail.
+enabled: true
+
+display_name: "Noah" # sender name on Ace's replies
+inbox: INBOX
+sent_folder: "Gesendete Objekte" # IONOS (special-use \Sent, checked 2026-11-04); other hosts: "Sent", "Gesendet", "INBOX.Sent"
+# append = Ace files a copy of each reply in the Sent folder · server = the provider does that itself
+sent_copy: append
+signature: |
+  Viele Grüße
+  Noah
+
+imap_port: 993 # IMAPS (TLS)
+smtp_port: 465 # 465 = TLS, 587 = STARTTLS (then smtp_security: starttls)
+smtp_security: ssl
+poll_s: 60 # only when the server has no IDLE
+idle_s: 1500 # IDLE is renewed after 25 minutes (server limit 29)
+max_message_bytes: 25000000 # larger mails: headers only, Noah decides
+trusted_authserv: "example.net" # confirmed 2026-12-06 on 3 real mails (Noah's test mail: dmarc=pass)

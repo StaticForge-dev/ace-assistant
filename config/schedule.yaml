@@ -1,0 +1,18 @@
+version: 1
+timezone: Europe/Berlin
+catch_up_minutes: 120
+
+briefings:
+  - name: morgen
+    at: "10:00"
+  - name: abend
+    at: "18:30"
+
+week:
+  mo: [trading]
+  di: [trading]
+  mi: [trading, content]
+  do: [content]
+  fr: [review]
+  sa: [review]
+  so: []

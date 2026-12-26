@@ -1,0 +1,38 @@
+{
+  "v": "1.0.0",
+  "id": "env-0011",
+  "session_id": "sess-20260913-a",
+  "seq": 10,
+  "ts": "2026-09-13T12:00:00.000Z",
+  "correlation_id": "corr-news-1",
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "window",
+  "payload": {
+    "id": "win-news-1",
+    "type": "browser",
+    "title": "tagesschau.de",
+    "workspace": "system",
+    "monitor": "os",
+    "data": {},
+    "source": {
+      "url": "https://www.tagesschau.de/inland/",
+      "text_fragment": "Bundestag beschließt"
+    },
+    "actions": [
+      {
+        "id": "close",
+        "label_de": "Schließen"
+      },
+      {
+        "id": "summarize",
+        "label_de": "Zusammenfassen",
+        "tool": "research.summarize",
+        "args": {
+          "window": "win-news-1"
+        }
+      }
+    ]
+  },
+  "ack_required": false
+}

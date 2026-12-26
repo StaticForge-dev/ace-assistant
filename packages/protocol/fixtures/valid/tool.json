@@ -1,0 +1,36 @@
+{
+  "v": "1.0.0",
+  "id": "env-0009",
+  "session_id": "sess-20260913-a",
+  "seq": 8,
+  "ts": "2026-09-13T09:00:00.000Z",
+  "correlation_id": null,
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "tool",
+  "payload": {
+    "name": "app.open",
+    "version": "1.0.0",
+    "domain": "apps",
+    "description": "Öffnet eine App oder Website.",
+    "params": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "risk": "auto",
+    "risk_dynamic": false,
+    "readonly": false,
+    "data_class_out": "personal",
+    "target": "desktop",
+    "idempotent": false,
+    "mutating": true
+  },
+  "ack_required": false
+}

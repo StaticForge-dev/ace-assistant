@@ -1,0 +1,22 @@
+{
+  "v": "1.0.0",
+  "id": "env-x12",
+  "session_id": "sess-20260913-a",
+  "seq": 9,
+  "ts": "2026-09-13T11:00:00.000Z",
+  "correlation_id": null,
+  "sender_device": "desktop-noah",
+  "recipient_device": "core",
+  "kind": "artifact",
+  "payload": {
+    "artifact_id": "art-12",
+    "sha256": "2C26B46B68FFC68FF99B453C1D30413413422D706483BFA0F98A5E886266E7AE",
+    "mime": "video/mp4",
+    "size": 73400320,
+    "source": "clipcutter",
+    "created_at": "2026-09-13T10:58:00.000Z",
+    "retention_until": null,
+    "upload_state": "partial"
+  },
+  "ack_required": true
+}

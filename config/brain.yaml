@@ -1,0 +1,9 @@
+version: 1
+enabled: true
+hour: 10 # Europe/Berlin; a PC that starts later runs it then (once per day and rubric)
+rubrics: [markt_puls, video_trends]
+scripts:
+  - path: 02 Ace/Ace-Docs/regenerate_ace_docs.py
+    sha256: f0aa4a3abbe8d4841f135205d02eac7d2b6168dfc75b9116fe0df18a9461463b
+  - path: 01 Noah & Ziele/Noah laut Claude/regenerate_claude_knowledge.py
+    sha256: 46cb620543cb1a057110bf5d8051f1adde42ae56203283fbce25c8532efbd065

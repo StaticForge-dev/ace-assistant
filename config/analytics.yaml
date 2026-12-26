@@ -1,0 +1,4 @@
+profiles:
+  youtube: "" # Kanal-Handle ohne @, z. B. noah → https://www.youtube.com/@noah
+  instagram: "" # Benutzername, z. B. noah → https://www.instagram.com/noah/
+  tiktok: "" # Benutzername ohne @, z. B. noah → https://www.tiktok.com/@noah

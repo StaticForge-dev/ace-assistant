@@ -1,0 +1,109 @@
+version: 1
+reviewed_at: 2026-10-04
+
+connectors:
+  Higgsfield:
+    prefix: mcp__claude_ai_Higgsfield__
+    location: desktop
+    data_class: personal
+    unit: credits
+    daily_budget: 100 # PLAN §13b start value
+    tools:
+      balance: { op: read }
+      show_plans_and_credits: { op: read }
+      show_credit_reset: { op: read }
+      transactions: { op: read }
+      models_explore: { op: read }
+      get_presets: { op: read }
+      show_generations: { op: read }
+      show_generation_by_ids: { op: read }
+      show_medias: { op: read }
+      job_display: { op: read }
+      jobs_wait: { op: read }
+      list_projects: { op: read }
+      generate_image: { op: create_private, paid: true }
+      generate_video: { op: create_private, paid: true }
+      cancel_trial_auto_renewal: { op: purchase } # account/money = Noah, never Ace
+
+  Gamma:
+    prefix: mcp__claude_ai_Gamma__
+    location: desktop
+    data_class: personal
+    unit: decks
+    daily_budget: 3 # PLAN §13b start value
+    tools:
+      get_themes: { op: read }
+      get_folders: { op: read }
+      get_gammas: { op: read }
+      search_gammas: { op: read }
+      read_gamma: { op: read }
+      search_templates: { op: read }
+      get_generation_status: { op: read }
+      get_export_status: { op: read }
+      generate: { op: create_private, paid: true }
+      generate_from_template: { op: create_private, paid: true }
+      export_gamma: { op: create_private }
+
+  Lovable:
+    prefix: mcp__claude_ai_Lovable__
+    location: desktop
+    data_class: personal
+    unit: messages
+    daily_budget: 5 # PLAN §13b start value
+    tools:
+      get_me: { op: read }
+      list_projects: { op: read }
+      get_project: { op: read }
+      create_project: { op: create_draft, paid: true }
+      send_message: { op: create_draft, paid: true }
+      deploy_project: { op: share_public }
+
+  Google Drive:
+    prefix: mcp__claude_ai_Google_Drive__
+    location: desktop
+    data_class: sensitive
+    unit: none
+    daily_budget: 0
+    tools:
+      list_recent_files: { op: read }
+      search_files: { op: read }
+      get_file_metadata: { op: read }
+      get_file_permissions: { op: read }
+      read_file_content: { op: read }
+      download_file_content: { op: read }
+      create_file: { op: create_private }
+      copy_file: { op: create_private }
+      update_file: { op: mutate_external }
+      share_file: { op: share_public }
+      trash_file: { op: delete }
+
+  Spotify:
+    prefix: mcp__claude_ai_Spotify__
+    location: desktop
+    data_class: personal
+    unit: none
+    daily_budget: 0
+    tools:
+      get_currently_playing: { op: read }
+      search: { op: read }
+      save_to_library: { op: mutate_external }
+      remove_from_library: { op: mutate_external }
+      generate_playlist: { op: mutate_external } # visibility unknown → asks
+
+  Shopify:
+    prefix: mcp__claude_ai_Shopify__
+    location: desktop
+    data_class: sensitive
+    unit: none
+    daily_budget: 0
+    tools:
+      get-shop-info: { op: read }
+      search_products: { op: read }
+      get-product: { op: read }
+      search_collections: { op: read }
+      get-collection: { op: read }
+      get-inventory-levels: { op: read }
+      list-orders: { op: read }
+      get-order: { op: read }
+      list-customers: { op: read }
+      run-analytics-query: { op: read } # ShopifyQL: a read-only query language

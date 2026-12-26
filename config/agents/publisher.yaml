@@ -1,0 +1,14 @@
+name: publisher
+title: Publisher
+role: Posten auf YouTube (privat bis Audit) und TikTok (Entwurf) zur geplanten Zeit, genau einmal.
+location: core
+domains: [social]
+model: keins # deterministisch; der Reviewer prüft jeden Post zusätzlich
+status: gebaut
+capabilities:
+  - YouTube privat hochladen
+  - TikTok-Entwurf
+  - Posts planen
+budget: "nur erlaubte eigene Kanäle (social.yaml), jeder Post genau einmal"
+note: Läuft bis zum VPS auf dem PC; Konten sind noch nicht verbunden.
+aliases: [posten, veröffentlicher]

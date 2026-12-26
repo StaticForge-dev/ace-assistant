@@ -1,0 +1,14 @@
+name: shop
+title: Shop
+role: Shopify — Bestellungen alle 5 min, Auftragsordner, Produkttexte/Preise/Rabatte in Leitplanken, Rückgängig.
+location: core
+domains: [shopify]
+model: keins
+status: gebaut
+capabilities:
+  - Bestellungen melden
+  - Auftragsordner
+  - Texte/Preise/Rabatte
+  - Rückgängig
+budget: "max. 20 Änderungen/Tag, Preise ±30 %, Rabatte ≤ 30 % (policy.yaml)"
+aliases: [shopify, laden]

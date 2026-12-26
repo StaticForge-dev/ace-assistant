@@ -1,0 +1,13 @@
+name: brain_keeper
+title: Brain-Keeper
+role: Noahs AI-Brain pflegen — Markt-Puls und Video-Trends täglich ab 10 Uhr.
+location: desktop
+domains: [brain]
+model: abo_worker # recherchiert nur mit Web-Werkzeugen, Aces Code schreibt
+status: gebaut
+capabilities:
+  - Markt-Puls
+  - Video-Trends
+  - Index und Log im Vault
+budget: "ein Lauf je Rubrik und Tag, max. 3 Versuche (Claude-Abo)"
+aliases: [brain, brainkeeper, vault]

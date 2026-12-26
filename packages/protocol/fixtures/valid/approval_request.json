@@ -1,0 +1,23 @@
+{
+  "v": "1.0.0",
+  "id": "env-0008",
+  "session_id": "sess-20260913-a",
+  "seq": 7,
+  "ts": "2026-09-13T10:10:00.000Z",
+  "correlation_id": "corr-shop-2",
+  "sender_device": "core",
+  "recipient_device": "desktop-noah",
+  "kind": "approval_request",
+  "payload": {
+    "id": "apr-1",
+    "tool": "shopify.update_price",
+    "canonical_args_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "args_preview": "Preis „Hoodie“ 49 € → 29 €",
+    "risk_text": "Preisänderung −41 % liegt außerhalb der Leitplanke (±30 %).",
+    "target": "core",
+    "actor": "shop",
+    "nonce": "n0nce-8f3a2c1d9e7b",
+    "expires_at": "2026-09-13T10:15:00.000Z"
+  },
+  "ack_required": true
+}

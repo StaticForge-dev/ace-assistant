@@ -1,0 +1,27 @@
+version: 1
+
+min_interval_minutes: 5
+max_age_hours: 24 # älter zählt nicht mehr als "gerade passiert"
+max_backoff_minutes: 60
+keep_days: 7 # so lange bleiben gelesene Artikel in der Datenbank
+timeout_seconds: 8
+
+feeds:
+  - name: tagesschau
+    url: https://www.tagesschau.de/index~rss2.xml
+    weight: 1.3
+  - name: Deutschlandfunk
+    url: https://www.deutschlandfunk.de/nachrichten-100.rss
+    weight: 1.2
+  - name: Spiegel
+    url: https://www.spiegel.de/schlagzeilen/index.rss
+    weight: 1.0
+  - name: Zeit
+    url: https://newsfeed.zeit.de/index
+    weight: 1.0
+  - name: Handelsblatt
+    url: https://www.handelsblatt.com/contentexport/feed/top-themen
+    weight: 0.9
+  - name: heise
+    url: https://www.heise.de/rss/heise-atom.xml
+    weight: 0.8

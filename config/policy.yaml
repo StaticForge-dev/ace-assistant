@@ -1,0 +1,264 @@
+# Ace 2.0 policy (PLAN §12). PROTECTED: Ace can never write this file; every change lands in the audit log.
+# Decisions: auto (autonom) · ask (fragen → bound approval) · blocked (gesperrt, never runs).
+# Matching: the most specific `domain.operation` key wins (`shopify.price_change` beats `shopify.*` beats `*`).
+# Enforced in code by the policy kernel — never by a prompt.
+version: 1
+
+default: ask # anything not listed below
+unknown_tool: blocked # tools not in the registry / MCP tools not classified in connectors.yaml
+
+rules:
+  # --- PC control -----------------------------------------------------------
+  desktop.*: auto
+  apps.*: auto
+  window.*: auto
+  input.*: auto
+  clipboard.*: auto
+  media.*: auto
+  notify.*: auto
+  ui.*: auto
+  browser.*: auto
+  focus.*: auto
+  pc.do: auto
+  pc.replay: auto # a saved screen task, same checks as pc.do
+  files.read: auto
+  files.open: auto # 2026-11-27: a document/media file with its own program (extension allowlist in code)
+  files.write: auto
+  system.lock: auto # 2026-11-27: Win+L — nothing is lost, Ace keeps running
+  system.power: ask # sleep/restart/shut down ends Ace and Noah's unsaved work: always his yes
+  files.delete: ask # Noah 2026-11-11: deleting asks (recycle bin only; Ace's own checkout is protected below)
+  shell.known: auto # matches shell.allow patterns
+  shell.unknown: blocked
+  shell.destructive: blocked
+  shell.download_execute: blocked
+
+  # --- content / business -----------------------------------------------------
+  research.*: auto
+  calendar.*: auto
+  memory.*: auto
+  telegram.send_noah: auto # a message to Noah's OWN paired chat only (live test 2026-10-14); never to others
+  routines.*: auto # record/play Noah's routines; every played step is checked again on its own
+  agents.*: auto # show, pause/resume Ace's own clocks — nothing outside Ace changes
+  projects.plan: auto # Auftrags-Agent: a plan only, nothing runs (Noah himself, checked in code)
+  projects.start: auto # Noah's own „Los“ IS the one approval for exactly the shown plan (ENTSCHEIDUNGEN 2026-10-12)
+  projects.cancel: auto
+  projects.read: auto
+  notes.*: auto
+  time.*: auto
+  social.publish: auto # only to allowlisted own channels + transformation rule (§12)
+  social.comment: auto
+  social.share_public: auto
+  social.caption_unusual: auto # caption fails a deterministic check (links, @, numbers, hashtags, words)
+  social.public_post: auto # YouTube after the audit: unlisted/public video (1.84)
+  social.cancel: auto
+  content.clip: auto # ClipCutter cuts local files only — nothing is posted
+  content.read: auto
+  analytics.read: auto
+  analytics.read_videos: auto
+  studio.video: auto # idea + private AI video (M6i); credits only via the Core gate, from a tainted job it asks
+  studio.image: auto # one private image through Noah's ChatGPT subscription (codex CLI, Noah 2026-11-04)
+  studio.short_video: auto # create_private: a local MP4 via the Claude subscription + HyperFrames, nothing posted (2026-11-05)
+  studio.roblox_video: auto # Roblox-style part: story via Claude, ElevenLabs credits (~2k chars of the Creator plan), local render, nothing posted (Noah 2026-12-16)
+  studio.open_videos: auto # opens Ace's own newest MP4s in Noah's player (Noah 2026-11-06: „öffne die Videos“, M9c)
+  connectors.status: auto # the hub window (M6i); the jobs themselves run under connector.<class>
+  analytics.time: auto # Zeitaufwand window — Noah's own hours, read only
+  analytics.add_time: auto # Noah's own time entry („Trag 2 Stunden Trading ein“)
+  analytics.track_time: auto # the local minute count (time_tracking.yaml); blocked = nothing is written
+  clipboard.read: auto # PLAN §10; foreign content: the kernel taints the job, class sensitive
+  clipboard.show: auto # a window on Noah's screen; from a tainted job → approval
+  clipboard.write: auto # never one of Noah's keys (checked in the tool)
+  notify.show: auto # a toast in Ace-OS
+  budget.confirm: auto # Noah's „Kosten stimmen“ — a note in Ace's DB; budget.yaml itself stays protected
+  revenue.add: auto # Noah's own bookkeeping entry (from a tainted job it asks, like every mutation)
+  crm.*: auto # Noah's own lead list on the PC; from a tainted job every change asks (taint rule)
+  dev.start: auto # only Noah himself (checked in code); works in a clone outside the repository
+  dev.repair: auto # M9d: Noah's spoken yes to Ace's own repair proposal (only Noah himself, checked in code)
+  dev.read: auto
+  dev.discard: auto
+  dev.merge: ask # Ace's own code changes only with Noah's approval (PLAN §8), bound to the commit
+  brain.maintain: auto # daily vault run: new dated page + fixed anchors in wiki/ only (M6f)
+  brain.read: auto # 22.11.: read one page of Noah's Brain to explain it (never writes; Claude brain only)
+  mail.read: auto
+  mail.reply: auto
+  mail.send_binding_offer: ask # binding prices/offers in mails
+  mail.reply_unusual: ask # reply with links, addresses, numbers or unusually long (tool check)
+  mail.reply_limit: ask # more autonomous replies to one sender per day than limits.mail allows
+  mail.auto_reply_off: ask # limits.mail.auto_reply is false: every reply asks first
+  mail.sender_ask: ask # sender not on Noah's "immer automatisch" list (limits.mail.unknown_senders)
+  mail.sender_rule: auto # Noah's own per-sender rule (from a tainted job it asks, like every mutation)
+  shopify.read: auto
+  shopify.blocker_read: auto # Noah's shop to-dos (PLAN §14)
+  shopify.blocker: auto # tick off / reopen a to-do — a note in Ace's DB, nothing in the shop changes
+  shopify.product_text: auto
+  shopify.price_change: auto # risk_for: outside ±limits.shopify.price_change_pct → ask
+  shopify.discount: auto # risk_for: above limits.shopify.discount_max_pct → ask
+  shopify.refund: ask
+  shopify.price_outside_limit: ask # price change beyond ±limits.shopify.price_change_pct (live price)
+  shopify.discount_large: ask # discount above limits.shopify.discount_max_pct or longer than 31 days
+  shopify.daily_limit: ask # more than limits.shopify.changes_per_day changes today
+  shopify.undo: auto # put the journalled "before" back (only while the shop still shows "after")
+  shopify.order_stage: auto # local order pipeline (erfasst → briefing → in_arbeit → geliefert)
+  account.settings: auto
+  account.security: ask # password, 2FA, recovery, connected apps
+
+  # --- money ----------------------------------------------------------------------
+  payment.purchase: ask
+  payment.pay: ask
+  payment.subscription: ask
+  payment.ads: ask
+  payment.payout: blocked
+  payment.transfer: blocked
+  trading.paper: auto # inside the protected risk gate (trading.yaml) — size computed, never chosen
+  trading.read: auto
+  trading.import: auto # Noah's own Trade-Desk export into the journal
+  trading.shadow: auto
+  trading.live: ask # additionally requires Noah's own live flag + stage-3 criteria (PLAN §14)
+  trading.withdraw: blocked
+
+  # --- never ------------------------------------------------------------------------
+  credentials.enter_password: blocked
+  credentials.enter_2fa: blocked
+  credentials.enter_card: blocked
+  account.delete: blocked
+  system.windows_security: blocked
+  system.registry: blocked
+  system.defender: blocked
+
+  # --- connectors (per operation class, see connectors.yaml) -----------------------
+  connector.read: auto
+  connector.create_private: auto # credits only inside the reserved daily budget
+  connector.create_draft: auto
+  connector.publish: auto # only to allowlisted own channels
+  connector.share_public: auto # Noah 2026-11-11: posting publicly no longer asks
+  # still asks: send (mails/messages to others), delete, mutate_external (overwrites a Drive file, library changes)
+  connector.send: ask
+  connector.delete: ask
+  connector.mutate_external: ask
+  connector.purchase: blocked
+
+limits:
+  shopify:
+    price_change_pct: 30 # autonomous only within ±30 %
+    discount_max_pct: 30
+    changes_per_day: 20
+  approvals:
+    ttl_seconds: 300
+  mail:
+    auto_reply: true # Ace answers mails himself (PLAN §1/§17); false = every reply asks first
+    unknown_senders: ask
+    replies_per_sender_per_day: 3
+    allowed_link_domains: [] # links in autonomous replies only to these domains (e.g. Noah's shop)
+
+# Mutations from a tainted job need approval (except the publish transformation rule, PLAN §12).
+taint:
+  mutating_requires_approval: true
+  sources: [web, mail, file, telegram_attachment, tool]
+  # The ONE bound exception besides the publish rule (PLAN §17 "Ace antwortet selbst"): a mail reply to exactly
+  # the sender of the mail that tainted the job — checked by the tool (recipient from the stored mail, never from
+  # args); any other foreign content in the job, and every other tool, still asks.
+  bound_tools: [mail.reply]
+
+protected_paths:
+  - C:\Windows
+  - C:\Program Files
+  - C:\Program Files (x86)
+  - ~\.ssh
+  - ~\AppData\Roaming\Microsoft\Protect
+  - ~\AppData\Roaming\Microsoft\Credentials
+  - ~\AppData\Local\Microsoft\Credentials
+  - ~\AppData\Local\Google\Chrome\User Data
+  - ~\AppData\Local\Microsoft\Edge\User Data
+  - ~\.claude\.credentials.json
+  - ~\.codex\auth.json
+  - C:\Ace # Ace 1, read-only reference
+  - '{repo}'
+  - '{repo}\.env'
+  # git runs programs named in its config (hooks, fsmonitor, textconv, diff drivers): never writable by Ace
+  # — otherwise an autonomous file write plus an autonomous "git status" would run code (M8 Codex)
+  - '{repo}\.git'
+  - '{repo}\.gitattributes'
+  - '~\.gitconfig'
+  - '~\.config\git'
+  - '{repo}\config\policy.yaml'
+  - '{repo}\config\budget.yaml'
+  - '{repo}\config\connectors.yaml'
+  - '{repo}\config\connector_prices.yaml'
+  - '{repo}\config\providers.yaml'
+  - '{repo}\skills'
+  - '{repo}\config\mail.yaml' # mailbox behaviour (folders, signature)
+  - '{repo}\config\shopify.yaml' # shop, pinned API version
+  - '{repo}\config\social.yaml' # posting allowlist (channels, links, mentions, hashtags)
+  - '{repo}\config\brain.yaml' # daily vault run (hour, rubrics)
+  - '{repo}\config\marketing.yaml' # daily shop content package (hour)
+  - '{repo}\config\brain_snapshot.yaml' # which vault pages go to the core, with data classes (M5)
+  - '{repo}\config\trading.yaml' # paper/live stage, risk rules (live flag = Noah only)
+  - '{repo}\config\agents' # agent profiles (PLAN §8)
+
+# Never READ by Ace's file tools either (Codex 20.02): keys, tokens, credential stores, browser cookies. A read
+# result goes to the brain (a cloud model) — a secret must never reach it. Writing them is blocked above too.
+secret_paths:
+  - ~\.ssh # Noah's SSH keys (also ~/.ssh/ace_core for the server)
+  - ~\AppData\Roaming\Microsoft\Protect
+  - ~\AppData\Roaming\Microsoft\Credentials
+  - ~\AppData\Local\Microsoft\Credentials
+  - ~\AppData\Local\Google\Chrome\User Data
+  - ~\AppData\Local\Microsoft\Edge\User Data
+  - ~\.claude\.credentials.json
+  - ~\.codex\auth.json
+  - '{repo}\.env'
+  - '{repo}\data\link.json' # the core's signing key
+  - '{repo}\data\hud_token'
+  - '{repo}\data\chrome-profile' # Ace's own browser profile (cookies, sign-ins)
+
+shell:
+  # Regexes (case-insensitive, full command). First matching class wins: destructive → download_execute → known.
+  destructive:
+    - '\b(format|diskpart|bcdedit|cipher\s+/w|vssadmin\s+delete|wevtutil\s+cl)\b'
+    - '\brm\s+-\w*r\w*f?\s+(/|~|[a-z]:\\?)\s*$'
+    - '\bremove-item\b.*-recurse\b.*\b[a-z]:\\?\s*$'
+    - '\bgit\s+(reset\s+--hard|clean\s+-\w*f|push\s+.*--force)\b'
+    - '\b(reg(\.exe)?\s+(add|delete)|set-mppreference|set-executionpolicy)\b'
+    - '\bshutdown\b'
+    # PLAN §12 "gesperrt": Windows security, Defender, registry, accounts — also through the other spellings
+    # (plan-audit 3.23; before these only asked as unknown commands, so an approval could run them)
+    - '\breg(\.exe)?\s+(import|restore|load|unload|copy|save)\b'
+    - '\bregedit(\.exe)?\b'
+    - '\b(set|new|remove|rename|copy|move|clear)-item(property)?\b.*\b(hk(lm|cu|cr|u|cc)|registry)::?'
+    # any use of a registry path that is not a pure read — aliases (sp, ni, ri …) and "cd HKLM:" included
+    #   (a read that is chained with anything else counts too: "gp HKLM:\x; sp HKLM:\y")
+    - '^(?=[\s\S]*(\bhk(lm|cu|cr|u|cc)(:|\\)|\bhkey_\w+|\bregistry::))(?:(?!\s*(get-itemproperty|get-itempropertyvalue|get-item|get-childitem|gp|gpv|gi|gci|test-path|reg\s+query)\b)|[\s\S]*[;|&`\n(){}$@])'
+    # the registry/system through .NET, reflection or COM ("[Microsoft.Win32.Registry]::CurrentUser…", Codex round 5)
+    - '\bmicrosoft\.win32\b|\[\s*(microsoft\.win32\.)?registry(key)?\s*\]|\badd-type\b|\[\s*(system\.)?reflection\.|\[\s*(system\.)?activator\s*\]|\bassembly\]::load|-comobject\b|\[\s*type\s*\]::gettype|\bwscript\.shell\b|\bwmic\b|\b(invoke|set)-(cim|wmi)\w*'
+    # commands computed at run time ("& ('re'+'g') add …", i`ex, [char]…, -join) cannot be checked first (round 6)
+    - '&\s*[\($"''\{]|[\(\s]\.\s*[\($"'']|["'']\s*\+\s*["'']|\.invoke\w*\s*\(|\$executioncontext\b|[a-z]`[a-z]|\[char\]|\s-join\b|\s-replace\b|\$\{'
+    # forms that hide what really runs: evaluated strings, encoded commands, script blocks from text
+    - '\b(iex|invoke-expression|invoke-command|icm)\b|\s-e(nc|ncodedcommand)?\s+[a-z0-9+/=]{16,}|\[scriptblock\]::create\b'
+    - '\b(add|remove)-mppreference\b|\bmpcmdrun\b'
+    - '\b(sc(\.exe)?|net)\s+(stop|config|delete|pause)\s+"?(windefend|wscsvc|mpssvc|securityhealthservice|sense|wdnissvc|bfe)\b'
+    - '\b(stop|set|suspend)-service\b.*\b(windefend|wscsvc|mpssvc|securityhealthservice|sense|wdnissvc|bfe)\b'
+    - '\bnetsh\s+(advfirewall|firewall)\b|\b(set|disable|remove|new)-netfirewall\w*\b'
+    - '\bnet\s+(user|localgroup)\b|\b(remove|disable|set|new)-localuser\b|\b(add|remove)-localgroupmember\b'
+    - '\bmanage-bde\b|\b(disable|suspend|remove)-bitlocker\w*\b'
+    - '\bcmdkey\b|\bvaultcmd\b'
+    - '(?:^|[;|&\n\r(){}=]|(?<!\S)\.(?=\s)|\b(?:return|throw)(?=\s))\s*[`"''\u201c\u201d\u201e\u2018\u2019]*(?:[a-z]:)?(?:[^\s"''`|;&<>(){}]*[\\/])?(?:python[\d.]*w?|py|pyw|node|deno|bun|bunx|ruby|irb|perl|php|java|javaw|jshell|lua|rscript|pwsh|powershell|powershell_ise|cmd|wscript|cscript|mshta|rundll32|regsvr32|uv|uvx|pip[\d.]*|pipx|poetry|conda|npm|npx|pnpm|pnpx|yarn|cargo|go|dotnet|msbuild|installutil|regasm|regsvcs|cmstp|msiexec|csc|vbc|jsc|wsl|bash|sh|wt|forfiles|schtasks|runas|pcalua|scriptrunner|conhost|assoc|ftype|msdt|odbcconf|mavinject|bitsadmin|certutil|hh|control|infdefaultinstall|presentationhost|syncappvpublishingserver|msxsl|winrm|winrs|set-alias|new-alias|sal|nal|import-module|ipmo|register-scheduledtask|new-scheduledtaskaction|using\s+(?:module|assembly)|[\w-]{1,6}~\d+)(?:\.(?:exe|com|cmd|bat|ps1))?[`"''\u201c\u201d\u201e\u2018\u2019]*(?=$|[\s;|&(){}])'
+    # (b) a script file in command position (".\x.ps1", "& 'C:\a b\x.py'", ". .\x.ps1", "$o = .\x.ps1")
+    - '(?:^|[;|&\n\r(){}=]|(?<!\S)\.(?=\s)|\b(?:return|throw)(?=\s))\s*`?(?:(["''\u201c\u201d\u201e\u2018\u2019])[^"''\u201c\u201d\u201e\u2018\u2019\n]*\.(?:ps1|psm1|psd1|bat|cmd|vbs|vbe|js|jse|wsf|wsh|hta|py|pyw|pyz|rb|pl|php|jar|msi|msp|reg|sct|scr|cpl|lnk)["''\u201c\u201d\u201e\u2018\u2019]|[^\s"''`|;&<>(){}]*\.(?:ps1|psm1|psd1|bat|cmd|vbs|vbe|js|jse|wsf|wsh|hta|py|pyw|pyz|rb|pl|php|jar|msi|msp|reg|sct|scr|cpl|lnk)(?=$|[\s;|&(){}]))'
+    # (c) a launcher (Start-Process/start/saps, Invoke-Item/ii, explorer, jobs) with one of the programs as a word
+    #     of its own, or a script, anywhere in the same statement ("Start-Process -FilePath lua", "ii .\x.vbs")
+    - '(?<![\w-])(?:start-process|saps|start|invoke-item|ii|explorer|start-job|start-threadjob)(?![\w-])[^;|&\n\r]*?(?:(?<=[\s"''=:,\\/(`“”„‘’])(?:python[\d.]*w?|py|pyw|node|deno|bun|bunx|ruby|irb|perl|php|java|javaw|jshell|lua|rscript|pwsh|powershell|powershell_ise|cmd|wscript|cscript|mshta|rundll32|regsvr32|uv|uvx|pip[\d.]*|pipx|poetry|conda|npm|npx|pnpm|pnpx|yarn|cargo|go|dotnet|msbuild|installutil|regasm|regsvcs|cmstp|msiexec|csc|vbc|jsc|wsl|bash|sh|wt|forfiles|schtasks|runas|pcalua|scriptrunner|conhost|assoc|ftype|msdt|odbcconf|mavinject|bitsadmin|certutil|hh|control|infdefaultinstall|presentationhost|syncappvpublishingserver|msxsl|winrm|winrs)(?:\.(?:exe|com|cmd|bat))?(?=$|[\s"'',;)“”„‘’])|\.(?:ps1|psm1|psd1|bat|cmd|vbs|vbe|js|jse|wsf|wsh|hta|py|pyw|pyz|rb|pl|php|jar|msi|msp|reg|sct|scr|cpl|lnk)\b)'
+    # (d) one of the programs' .exe named anywhere — copying, linking or renaming it ("Copy-Item …\python.exe
+    #     x.exe") would turn it into an approvable unknown program
+    - '(?<![\w-])(?:python[\d.]*w?|py|pyw|node|deno|bun|bunx|ruby|irb|perl|php|java|javaw|jshell|lua|rscript|pwsh|powershell|powershell_ise|cmd|wscript|cscript|mshta|rundll32|regsvr32|uv|uvx|pip[\d.]*|pipx|poetry|conda|npm|npx|pnpm|pnpx|yarn|cargo|go|dotnet|msbuild|installutil|regasm|regsvcs|cmstp|msiexec|csc|vbc|jsc|wsl|bash|sh|wt|forfiles|schtasks|runas|pcalua|scriptrunner|conhost|assoc|ftype|msdt|odbcconf|mavinject|bitsadmin|certutil|hh|control|infdefaultinstall|presentationhost|syncappvpublishingserver|msxsl|winrm|winrs)\.exe\b'
+  download_execute:
+    - '(iwr|invoke-webrequest|curl|wget|irm|invoke-restmethod)\b.*\|\s*(iex|invoke-expression|sh|bash|cmd|powershell)'
+    - '\b(iex|invoke-expression)\b.*\b(downloadstring|net\.webclient)\b'
+    - '\bstart-process\b.*https?://'
+  # known = autonomous: read-only commands only, and only as ONE simple command (the policy kernel refuses
+  # ; | & > $ ( ) etc. and output files for "known" — M8 Codex). Interpreters (python, node, npm, uv) and
+  # ffmpeg run anything / write anywhere → they ask. git pull changes files (also config/) → asks; git fetch
+  # can start a program (--upload-pack) → asks; ffprobe can write files (-o) → asks; since M8 round 4 every git
+  # command asks (configured helpers run programs even for "git diff"). On top of these patterns the
+  # kernel checks every argument against a fixed per-program allowlist (policy.py _KNOWN_ARGS, M8 Codex round 3).
+  # No command that takes a path is autonomous (round 9) — Ace lists files with files.list.
+  known:
+    - '^\s*(get-process|tasklist|whoami|hostname|ipconfig|ping)\b'

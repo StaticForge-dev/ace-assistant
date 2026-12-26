@@ -1,0 +1,37 @@
+# Brain-Snapshot (PLAN §13, M5) — which AI-Brain pages the PC mirrors read-only to the core, each with a data class.
+# PROTECTED: Ace can never write this file (policy kernel + protected-path guard).
+# The core never touches OneDrive: it only gets these copies. A page reaches a model only if providers.yaml allows
+# that model the page's class (sensitive → subscription workers only, never a free model) — enforced in code.
+# Paths are relative to the vault root and must lie in wiki/ (never raw/ or Clippings/). A file matched twice gets the
+# strictest class. `latest: N` keeps only the newest N files of a glob (by name, they carry the date).
+version: 1
+max_page_bytes: 200000
+max_pages: 60
+pages:
+  - { glob: "wiki/concepts/Trading-Plan-Vorlage.md", class: sensitive }
+  - { glob: "wiki/concepts/Trading-Psychologie & Risikomanagement.md", class: sensitive }
+  - { glob: "wiki/concepts/Risk-of-Ruin & Positionsgrößen-Mathematik.md", class: sensitive }
+  - { glob: "wiki/concepts/Skill-Phase-zu-Live-Trading-Kriterien.md", class: sensitive }
+  - { glob: "wiki/concepts/Trading-Setups (Anfänger).md", class: sensitive }
+  - { glob: "wiki/concepts/Trading-Journal-System.md", class: sensitive }
+  - { glob: "wiki/domains/Trading.md", class: sensitive }
+  # Business-Playbooks (Preise, Angebote, Kunden)
+  - { glob: "wiki/concepts/Website-Preise & Angebotspakete.md", class: sensitive }
+  - { glob: "wiki/concepts/Cold-Mail & Angebots-Templates.md", class: sensitive }
+  - { glob: "wiki/concepts/Website-Outreach-Playbook.md", class: sensitive }
+  - { glob: "wiki/concepts/Lead-Findung & Prospecting (Website-Kunden).md", class: sensitive }
+  - { glob: "wiki/concepts/KI-Integrations-Angebot.md", class: sensitive }
+  - { glob: "wiki/domains/Business.md", class: sensitive }
+  - { glob: "wiki/concepts/Wochenstruktur.md", class: personal }
+  - { glob: "wiki/concepts/Ziele-Framework.md", class: personal }
+  # Content — öffentliches Wissen
+  - { glob: "wiki/concepts/Viral-Video-Playbook.md", class: public }
+  - { glob: "wiki/concepts/Hook-Bibliothek.md", class: public }
+  - { glob: "wiki/concepts/Content-Vermeiden (Shadowban-Guardrails).md", class: public }
+  - { glob: "wiki/concepts/Content-Wachstums-Playbook (Kanal-Ebene).md", class: public }
+  - { glob: "wiki/concepts/Video-Skript-Vorlage.md", class: public }
+  - { glob: "wiki/sources/Video-Trends-*.md", class: public, latest: 3 }
+  # M10c: Aces Lern-Läufe = reine Web-Recherche mit Quellen (auch für Videos, M10b „bevor er arbeitet“)
+  - { glob: "wiki/sources/Wissen-*.md", class: public, latest: 10 }
+  # Markt (öffentliche Recherche + Aces eigene Makro-Daten)
+  - { glob: "wiki/sources/Markt-Puls-*.md", class: public, latest: 3 }
